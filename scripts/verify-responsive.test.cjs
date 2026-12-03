@@ -8,7 +8,7 @@ function measured({ moved = true, x = 0, height = 900 } = {}) {
     errors: [],
     states: {
       scroll: {
-        page: { height },
+        page: { height, scrollY: 0 },
         facts: { moved },
         nodes: {
           navbar: { rect: [x, 0, 400, 56], text: "Menu", style: ["fixed"] },
@@ -17,6 +17,14 @@ function measured({ moved = true, x = 0, height = 900 } = {}) {
     },
   };
 }
+
+test("同一手势落点相差 341 px 时验收失败", () => {
+  const a = measured(),
+    b = measured();
+  a.states.scroll.page.scrollY = 407;
+  b.states.scroll.page.scrollY = 748;
+  assert.equal(compare(a, b, ["scroll"]).pass, false);
+});
 
 test("两侧都没有滚动时验收失败", () => {
   assert.equal(

@@ -1,0 +1,96 @@
+{
+  "browser": "Chrome 158.0.8127.91",
+  "units": "CSS px",
+  "pairOrder": [
+    "original",
+    "replica"
+  ],
+  "gesture": {
+    "travelPx": 422,
+    "stepMs": 18,
+    "moves": 10,
+    "flingReleaseMs": 18,
+    "holdReleaseMs": 160
+  },
+  "thresholdPx": 4,
+  "rounds": [
+    {
+      "round": 1,
+      "time": "2026-12-03T05:28:39.272Z",
+      "desktopChecks": 10,
+      "mobileChecks": 10,
+      "dragHold": [
+        426,
+        426
+      ],
+      "dragReturn": [
+        0,
+        0
+      ],
+      "fling": [
+        1464,
+        1464
+      ],
+      "flingReturn": [
+        0,
+        0
+      ],
+      "bottom": [
+        3226,
+        3226
+      ]
+    },
+    {
+      "round": 2,
+      "time": "2026-12-03T05:29:34.650Z",
+      "desktopChecks": 10,
+      "mobileChecks": 10,
+      "dragHold": [
+        426,
+        426
+      ],
+      "dragReturn": [
+        0,
+        0
+      ],
+      "fling": [
+        1465,
+        1464
+      ],
+      "flingReturn": [
+        0,
+        0
+      ],
+      "bottom": [
+        3226,
+        3226
+      ]
+    },
+    {
+      "round": 3,
+      "time": "2026-12-03T05:30:29.687Z",
+      "desktopChecks": 10,
+      "mobileChecks": 10,
+      "dragHold": [
+        426,
+        426
+      ],
+      "dragReturn": [
+        0,
+        0
+      ],
+      "fling": [
+        1465,
+        1465
+      ],
+      "flingReturn": [
+        0,
+        0
+      ],
+      "bottom": [
+        3226,
+        3226
+      ]
+    }
+  ]
+}

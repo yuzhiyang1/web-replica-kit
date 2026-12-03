@@ -24,21 +24,35 @@ const mobile = [
   "menu-closed",
   "swipe-slide",
   "dark-theme",
+  "drag-hold",
+  "drag-return",
   "scroll-down",
   "scroll-up",
   "page-bottom",
 ];
-async function swipe(context, page, x, y, dx, dy) {
+async function swipe(context, page, x, y, dx, dy, releaseMs = 18) {
   const session = await context.newCDPSession(page);
   try {
-    const send = (type, points) =>
-      session.send("Input.dispatchTouchEvent", { type, touchPoints: points });
-    await send("touchStart", [{ x, y }]);
+    // CDP 的事件时间使用秒。显式指定整条轨迹，避免驱动往返耗时改变抬指速度。
+    // 回放已完成的输入轨迹，避免下一触点的时间戳落在浏览器的未来。
+    const epoch = Date.now() / 1000 - 1;
+    const send = (type, points, ms) =>
+      session.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: points,
+        timestamp: epoch + ms / 1000,
+      });
+    await send("touchStart", [{ x, y }], 0);
+    await page.waitForTimeout(18);
     for (let i = 1; i <= 10; i++) {
-      await send("touchMove", [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10 }]);
-      await page.waitForTimeout(18);
+      await send(
+        "touchMove",
+        [{ x: x + (dx * i) / 10, y: y + (dy * i) / 10 }],
+        i * 18,
+      );
+      await page.waitForTimeout(i === 10 ? releaseMs : 18);
     }
-    await send("touchEnd", []);
+    await send("touchEnd", [], 180 + releaseMs);
   } finally {
     await session.detach();
   }
@@ -180,7 +194,7 @@ async function run({ page, context, profile, checkpoint }) {
     },
   );
   const { height, width } = page.viewportSize();
-  const scroll = async (sign) => {
+  const scroll = async (sign, releaseMs = 18) => {
     if (isMobile)
       await swipe(
         context,
@@ -189,6 +203,7 @@ async function run({ page, context, profile, checkpoint }) {
         sign > 0 ? height * 0.82 : height * 0.3,
         0,
         -sign * height * 0.5,
+        releaseMs,
       );
     else {
       await page.mouse.move(width * 0.6, height * 0.85);
@@ -196,6 +211,22 @@ async function run({ page, context, profile, checkpoint }) {
     }
     await waitScroll();
   };
+  if (isMobile) {
+    await scroll(1, 160);
+    await checkpoint(
+      "drag-hold",
+      { nav: ".navbar" },
+      { moved: await page.evaluate(() => scrollY > 150) },
+      false,
+      { releaseMs: 160 },
+    );
+    await scroll(-1, 160);
+    await checkpoint(
+      "drag-return",
+      { nav: ".navbar" },
+      { returned: await page.evaluate(() => scrollY <= 1) },
+    );
+  }
   await scroll(1);
   const down = await page.evaluate(() => scrollY);
   const pinned = () =>
@@ -205,7 +236,11 @@ async function run({ page, context, profile, checkpoint }) {
   await checkpoint(
     "scroll-down",
     { nav: ".navbar" },
-    { moved: down > 150, pinned: await pinned() },
+    {
+      moved: down > 150,
+      pinned: await pinned(),
+      ...(isMobile ? { inertia: down > height * 0.5 + 100 } : {}),
+    },
   );
   await scroll(-1);
   await checkpoint(
@@ -216,7 +251,7 @@ async function run({ page, context, profile, checkpoint }) {
       pinned: await pinned(),
     },
   );
-  // 同一次触摸的惯性距离会波动；滚动至公共边界后比较页脚的最终位置。
+  // 最后独立检查页尾边界，避免初次滑动匹配掩盖整页高度错误。
   const atBottom = () =>
     page.evaluate(
       () =>

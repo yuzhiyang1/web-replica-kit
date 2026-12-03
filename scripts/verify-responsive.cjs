@@ -124,7 +124,10 @@ function compare(reference, local, required) {
     if (!a || !b) issues.push("缺少状态证据");
     else {
       const heightError = Math.abs(a.page.height - b.page.height);
-      maxError = heightError;
+      const scrollError = Math.abs(a.page.scrollY - b.page.scrollY);
+      maxError = Math.max(heightError, scrollError);
+      if (!Number.isFinite(scrollError) || scrollError > 4)
+        issues.push("滚动落点缺测或超差：" + scrollError + " px");
       if (heightError > 4) issues.push("整页高度差 " + heightError + " px");
       for (const k of new Set([
         ...Object.keys(a.facts),

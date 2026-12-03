@@ -19,6 +19,7 @@ function extractText(home) {
     return c;
   }
   const candidates = home ? "h1,h2,h3,p,dt,dd,button,a" : "h1,h2,h3";
+  let fontProbe = 0;
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const text = walker.currentNode,
@@ -40,6 +41,12 @@ function extractText(home) {
       el.getBoundingClientRect().width < 2
     )
       continue;
+    const family = s.fontFamily.split(",")[0].trim().replace(/["']/g, "");
+    if (
+      /^(system-ui|sans-serif|serif|monospace|ui-[\w-]+)$/i.test(family) &&
+      !el.dataset.figmaFontProbe
+    )
+      el.dataset.figmaFontProbe = String(++fontProbe);
     const range = document.createRange();
     let offset = 0,
       line;
@@ -59,7 +66,8 @@ function extractText(home) {
           y: r.y,
           w: r.width,
           h: r.height,
-          family: s.fontFamily.split(",")[0].replace(/["']/g, ""),
+          family,
+          fontProbe: el.dataset.figmaFontProbe,
           size: parseFloat(s.fontSize),
           weight: parseFloat(s.fontWeight) || 400,
           spacing: parseFloat(s.letterSpacing) || 0,
@@ -74,6 +82,32 @@ function extractText(home) {
     if (runs.length) el.dataset.hideText = "";
   }
   return layers;
+}
+// CSS 通用族在不同系统会映射到不同字体。只有浏览器明确返回单一实际字体时才替换。
+async function resolvePlatformFonts(cdp, lines) {
+  const ids = [...new Set(lines.map((line) => line.fontProbe).filter(Boolean))];
+  if (!ids.length) return;
+  await cdp.send("DOM.enable");
+  await cdp.send("CSS.enable");
+  const { root } = await cdp.send("DOM.getDocument");
+  const families = new Map();
+  for (const id of ids) {
+    const { nodeId } = await cdp.send("DOM.querySelector", {
+      nodeId: root.nodeId,
+      selector: '[data-figma-font-probe="' + id + '"]',
+    });
+    const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId });
+    const used = [
+      ...new Set(
+        fonts.filter((f) => f.glyphCount > 0).map((f) => f.familyName),
+      ),
+    ];
+    if (used.length === 1) families.set(id, used[0]);
+  }
+  for (const line of lines) {
+    line.family = families.get(line.fontProbe) || line.family;
+    delete line.fontProbe;
+  }
 }
 async function main() {
   const pages = JSON.parse(await fs.readFile(path.join(root, "built.json")));
@@ -138,6 +172,8 @@ async function main() {
         return true;
       });
       const text = await page.evaluate(extractText, item.route === "/");
+      const cdp = await page.context().newCDPSession(page);
+      await resolvePlatformFonts(cdp, text);
       await page.addStyleTag({
         content:
           "[data-hide-text]{-webkit-text-fill-color:transparent!important;text-shadow:none!important}*{caret-color:transparent!important}",
@@ -146,7 +182,6 @@ async function main() {
         height: document.scrollingElement.scrollHeight,
         width: Math.round(document.body.getBoundingClientRect().width),
       }));
-      const cdp = await page.context().newCDPSession(page);
       for (let start = 0, part = 1; start < height; start += 24000, part++) {
         const h = Math.min(24000, height - start),
           images = [],
@@ -193,7 +228,10 @@ async function main() {
           assets: images,
           layers,
           batch: item.batch || "OpenRouter · 全页采集",
-          partKey: (item.viewport ? key + "-" + item.viewport.width : key) + "-" + part,
+          partKey:
+            (item.viewport ? key + "-" + item.viewport.width : key) +
+            "-" +
+            part,
         };
         packet.signature = crypto
           .createHash("sha256")

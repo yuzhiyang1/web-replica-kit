@@ -1,0 +1,679 @@
+{
+  "source": "Figma Desktop Bridge / figma/plugin.js",
+  "frames": [
+    {
+      "name": "Carousel · desktop · 网页采集",
+      "width": 1440,
+      "height": 3208,
+      "signatureMatches": true,
+      "dimensionsMatch": true,
+      "layerCountMatches": true,
+      "kinds": {
+        "RECTANGLE": 2,
+        "TEXT": 42
+      },
+      "fonts": {
+        "Microsoft YaHei UI Regular": 35,
+        "Microsoft YaHei UI Light": 7
+      },
+      "textContentSizeFontAndPlacementMatch": true,
+      "maxTextWidthDeltaPx": 13.34375,
+      "imageHashes": [
+        "3bf230a4778ea5b7948e90056243c7f722ea2b50",
+        "d4c150b558a7cab17def77e2053647c63ec555dc"
+      ],
+      "imagesMatchPackage": true,
+      "fontFallbacks": [],
+      "signature": "7bf126132ec6058bdb113d0ca777d1901cd907d6e901d88882f59e8491fbad20",
+      "measuredText": [
+        {
+          "text": "Carousel",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 83,
+          "widthChrome": 82.765625
+        },
+        {
+          "text": "Home",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 47,
+          "widthChrome": 46.625
+        },
+        {
+          "text": "Link",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 32,
+          "widthChrome": 31.046875
+        },
+        {
+          "text": "Disabled",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 67,
+          "widthChrome": 66.484375
+        },
+        {
+          "text": "Search",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 51,
+          "widthChrome": 50.921875
+        },
+        {
+          "text": "Example headline.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 346,
+          "widthChrome": 345.859375
+        },
+        {
+          "text": "Some representative placeholder content for the first slide of the carousel.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 710,
+          "widthChrome": 709.546875
+        },
+        {
+          "text": "Sign up today",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 134,
+          "widthChrome": 133.359375
+        },
+        {
+          "text": "Heading",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 130,
+          "widthChrome": 129.765625
+        },
+        {
+          "text": "Some representative placeholder content for the",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 372,
+          "widthChrome": 371.65625
+        },
+        {
+          "text": "three columns of text below the carousel. This is",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 368,
+          "widthChrome": 367.65625
+        },
+        {
+          "text": "the first column.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 125,
+          "widthChrome": 124.78125
+        },
+        {
+          "text": "View details »",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 106,
+          "widthChrome": 105.1875
+        },
+        {
+          "text": "Heading",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 130,
+          "widthChrome": 129.765625
+        },
+        {
+          "text": "Another exciting bit of representative placeholder",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 381,
+          "widthChrome": 380.46875
+        },
+        {
+          "text": "content. This time, we've moved on to the second",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 381,
+          "widthChrome": 380.03125
+        },
+        {
+          "text": "column.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 62,
+          "widthChrome": 61.015625
+        },
+        {
+          "text": "View details »",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 106,
+          "widthChrome": 105.1875
+        },
+        {
+          "text": "Heading",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 130,
+          "widthChrome": 129.765625
+        },
+        {
+          "text": "And lastly this, the third column of representative",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 378,
+          "widthChrome": 377.546875
+        },
+        {
+          "text": "placeholder content.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 158,
+          "widthChrome": 157.5
+        },
+        {
+          "text": "View details »",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 106,
+          "widthChrome": 105.1875
+        },
+        {
+          "text": "First featurette heading. ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 553,
+          "widthChrome": 566.34375
+        },
+        {
+          "text": "It’ll",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 69,
+          "widthChrome": 67.390625
+        },
+        {
+          "text": "blow your mind.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 378,
+          "widthChrome": 376.96875
+        },
+        {
+          "text": "Some great placeholder content for the first featurette here. Imagine some",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 673,
+          "widthChrome": 671.921875
+        },
+        {
+          "text": "exciting prose here.",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 176,
+          "widthChrome": 175.46875
+        },
+        {
+          "text": "Oh yeah, it’s that good. ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 536,
+          "widthChrome": 549.25
+        },
+        {
+          "text": "See for",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 164,
+          "widthChrome": 163.015625
+        },
+        {
+          "text": "yourself.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 193,
+          "widthChrome": 191.859375
+        },
+        {
+          "text": "Another featurette? Of course. More placeholder content here to give you an idea",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 740,
+          "widthChrome": 739.46875
+        },
+        {
+          "text": "of how this layout would work with some actual real-world content in place.",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 680,
+          "widthChrome": 679.234375
+        },
+        {
+          "text": "And lastly, this one. ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 447,
+          "widthChrome": 460.265625
+        },
+        {
+          "text": "Checkmate.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 271,
+          "widthChrome": 270.015625
+        },
+        {
+          "text": "And yes, this is the last block of representative placeholder content. Again, not",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 704,
+          "widthChrome": 703.28125
+        },
+        {
+          "text": "really intended to be actually read, simply here to give you a better view of what",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 722,
+          "widthChrome": 721.25
+        },
+        {
+          "text": "this would look like with some actual content. Your content.",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 533,
+          "widthChrome": 532.40625
+        },
+        {
+          "text": "Back to top",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 88,
+          "widthChrome": 87.3125
+        },
+        {
+          "text": "© 2017–2026 Company, Inc. · ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 225,
+          "widthChrome": 229.046875
+        },
+        {
+          "text": "Privacy",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 54,
+          "widthChrome": 53.578125
+        },
+        {
+          "text": " · ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 9,
+          "widthChrome": 13.328125
+        },
+        {
+          "text": "Terms",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 45,
+          "widthChrome": 44.953125
+        }
+      ]
+    },
+    {
+      "name": "Carousel · mobile · 网页采集",
+      "width": 390,
+      "height": 4070,
+      "signatureMatches": true,
+      "dimensionsMatch": true,
+      "layerCountMatches": true,
+      "kinds": {
+        "RECTANGLE": 3,
+        "TEXT": 46
+      },
+      "fonts": {
+        "Microsoft YaHei UI Regular": 33,
+        "Microsoft YaHei UI Light": 13
+      },
+      "textContentSizeFontAndPlacementMatch": true,
+      "maxTextWidthDeltaPx": 6.375,
+      "imageHashes": [
+        "f606b6bcfa16fbe50fbc83852427c3456fa911e2",
+        "ff7125295800ca466145dc48babf259d6276e656",
+        "f55fee37d9537e907e043380f4ee94fe9edbb0a0"
+      ],
+      "imagesMatchPackage": true,
+      "fontFallbacks": [],
+      "signature": "7e0747855954639658b9cc9c6ee0789b53e9660b4f410753229ae642043fe1f0",
+      "measuredText": [
+        {
+          "text": "Carousel",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 83,
+          "widthChrome": 82.765625
+        },
+        {
+          "text": "Example headline.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 241,
+          "widthChrome": 240.8125
+        },
+        {
+          "text": "Some representative placeholder",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 253,
+          "widthChrome": 251.953125
+        },
+        {
+          "text": "content for the first slide of the",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 239,
+          "widthChrome": 238.84375
+        },
+        {
+          "text": "carousel.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 68,
+          "widthChrome": 67.375
+        },
+        {
+          "text": "Sign up today",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 134,
+          "widthChrome": 133.359375
+        },
+        {
+          "text": "Heading",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 101,
+          "widthChrome": 100.21875
+        },
+        {
+          "text": "Some representative placeholder content",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 316,
+          "widthChrome": 315.46875
+        },
+        {
+          "text": "for the three columns of text below the",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 301,
+          "widthChrome": 299.921875
+        },
+        {
+          "text": "carousel. This is the first column.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 249,
+          "widthChrome": 248.703125
+        },
+        {
+          "text": "View details »",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 106,
+          "widthChrome": 105.1875
+        },
+        {
+          "text": "Heading",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 101,
+          "widthChrome": 100.21875
+        },
+        {
+          "text": "Another exciting bit of representative",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 286,
+          "widthChrome": 285.609375
+        },
+        {
+          "text": "placeholder content. This time, we've moved",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 341,
+          "widthChrome": 340.265625
+        },
+        {
+          "text": "on to the second column.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 196,
+          "widthChrome": 195.65625
+        },
+        {
+          "text": "View details »",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 106,
+          "widthChrome": 105.1875
+        },
+        {
+          "text": "Heading",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 101,
+          "widthChrome": 100.21875
+        },
+        {
+          "text": "And lastly this, the third column of",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 265,
+          "widthChrome": 263.9375
+        },
+        {
+          "text": "representative placeholder content.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 272,
+          "widthChrome": 271.109375
+        },
+        {
+          "text": "View details »",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 106,
+          "widthChrome": 105.1875
+        },
+        {
+          "text": "First featurette heading. ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 263,
+          "widthChrome": 269.375
+        },
+        {
+          "text": "It’ll blow",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 94,
+          "widthChrome": 92.171875
+        },
+        {
+          "text": "your mind.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 121,
+          "widthChrome": 119.34375
+        },
+        {
+          "text": "Some great placeholder content for the",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 357,
+          "widthChrome": 356.53125
+        },
+        {
+          "text": "first featurette here. Imagine some",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 310,
+          "widthChrome": 309.484375
+        },
+        {
+          "text": "exciting prose here.",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 176,
+          "widthChrome": 175.46875
+        },
+        {
+          "text": "Oh yeah, it’s that good. ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 255,
+          "widthChrome": 261.328125
+        },
+        {
+          "text": "See for",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 79,
+          "widthChrome": 77.734375
+        },
+        {
+          "text": "yourself.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 93,
+          "widthChrome": 91.171875
+        },
+        {
+          "text": "Another featurette? Of course. More",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 329,
+          "widthChrome": 327.9375
+        },
+        {
+          "text": "placeholder content here to give you an",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 362,
+          "widthChrome": 361.59375
+        },
+        {
+          "text": "idea of how this layout would work with",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 357,
+          "widthChrome": 356.46875
+        },
+        {
+          "text": "some actual real-world content in place.",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 362,
+          "widthChrome": 360.890625
+        },
+        {
+          "text": "And lastly, this one. ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 213,
+          "widthChrome": 218.5625
+        },
+        {
+          "text": "Checkmate.",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 131,
+          "widthChrome": 129.390625
+        },
+        {
+          "text": "And yes, this is the last block of",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 281,
+          "widthChrome": 280.3125
+        },
+        {
+          "text": "representative placeholder content.",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 319,
+          "widthChrome": 317.96875
+        },
+        {
+          "text": "Again, not really intended to be actually",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 359,
+          "widthChrome": 358.796875
+        },
+        {
+          "text": "read, simply here to give you a better",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 338,
+          "widthChrome": 337.359375
+        },
+        {
+          "text": "view of what this would look like with",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 333,
+          "widthChrome": 332.25
+        },
+        {
+          "text": "some actual content. Your content.",
+          "font": "Microsoft YaHei UI",
+          "style": "Light",
+          "widthFigma": 313,
+          "widthChrome": 312.515625
+        },
+        {
+          "text": "Back to top",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 88,
+          "widthChrome": 87.3125
+        },
+        {
+          "text": "© 2017–2026 Company, Inc. ·",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 225,
+          "widthChrome": 224.3125
+        },
+        {
+          "text": "Privacy",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 54,
+          "widthChrome": 53.578125
+        },
+        {
+          "text": " · ",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 9,
+          "widthChrome": 13.328125
+        },
+        {
+          "text": "Terms",
+          "font": "Microsoft YaHei UI",
+          "style": "Regular",
+          "widthFigma": 45,
+          "widthChrome": 44.953125
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-03",
+  "packageSha256": "9d0f92e00c7251c7f94ea9294a045acb9991fdfbc1f401cf3b200edded4f2be5",
+  "transport": "通过已连接的桌面 Bridge 调用开发插件的 import 与 inspectFrame；单独请求实时读回节点。"
+}

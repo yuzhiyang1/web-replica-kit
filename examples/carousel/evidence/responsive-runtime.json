@@ -1,8 +1,8 @@
 {
   "source": "https://getbootstrap.com/docs/5.3/examples/carousel/",
-  "local": "http://127.0.0.1:9291",
+  "local": "http://127.0.0.1:8790",
   "browser": "158.0.8127.91",
-  "checkedAt": "2026-12-03T05:17:03.623Z",
+  "checkedAt": "2026-12-03T05:30:29.687Z",
   "profiles": {
     "desktop": {
       "device": {
@@ -244,9 +244,9 @@
               "title": {
                 "text": "One more for good measure.",
                 "rect": [
-                  216.0003204345703,
+                  216,
                   320,
-                  1008.0000610351562,
+                  1008,
                   48
                 ],
                 "style": [
@@ -291,11 +291,11 @@
             },
             "observations": {
               "translateX": [
-                0,
-                -2.0823,
-                -8.48311,
-                -19.4286,
-                -34.9232
+                -2.12186,
+                -8.63368,
+                -19.5789,
+                -35.2344,
+                -55.6669
               ]
             },
             "page": {
@@ -820,11 +820,11 @@
             },
             "observations": {
               "translateX": [
-                -2.13985,
-                -8.67035,
-                -19.6347,
-                -35.31,
-                -55.6259
+                -2.12853,
+                -8.66511,
+                -19.6267,
+                -35.2992,
+                -55.6122
               ]
             },
             "page": {
@@ -1101,7 +1101,7 @@
         {
           "name": "arrow-transition",
           "pass": true,
-          "maxErrorPx": 0.0003204345703125,
+          "maxErrorPx": 0,
           "issues": []
         },
         {
@@ -1467,6 +1467,76 @@
               "scrollY": 0
             }
           },
+          "drag-hold": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "moved": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {
+              "releaseMs": 160
+            },
+            "page": {
+              "height": 4070,
+              "scrollY": 426
+            }
+          },
+          "drag-return": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "returned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
           "scroll-down": {
             "nodes": {
               "nav": {
@@ -1494,12 +1564,13 @@
             "facts": {
               "moved": true,
               "pinned": true,
+              "inertia": true,
               "noHorizontalOverflow": true
             },
             "observations": {},
             "page": {
               "height": 4070,
-              "scrollY": 407
+              "scrollY": 1465
             }
           },
           "scroll-up": {
@@ -1939,6 +2010,76 @@
               "scrollY": 0
             }
           },
+          "drag-hold": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "moved": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {
+              "releaseMs": 160
+            },
+            "page": {
+              "height": 4070,
+              "scrollY": 426
+            }
+          },
+          "drag-return": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "returned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
           "scroll-down": {
             "nodes": {
               "nav": {
@@ -1966,12 +2107,13 @@
             "facts": {
               "moved": true,
               "pinned": true,
+              "inertia": true,
               "noHorizontalOverflow": true
             },
             "observations": {},
             "page": {
               "height": 4070,
-              "scrollY": 748
+              "scrollY": 1465
             }
           },
           "scroll-up": {
@@ -2118,6 +2260,18 @@
         },
         {
           "name": "dark-theme",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "drag-hold",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "drag-return",
           "pass": true,
           "maxErrorPx": 0,
           "issues": []

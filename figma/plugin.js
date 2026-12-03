@@ -54,9 +54,12 @@ async function importCapture(data, imageHashes, batchSection) {
     black: 900,
   };
   async function font(layer) {
-    let choices = fonts
-      .map((x) => x.fontName)
-      .filter((x) => normalized(x.family) === normalized(layer.family));
+    const available = fonts.map((x) => x.fontName);
+    const wanted = normalized(layer.family);
+    let choices = available.filter((x) => normalized(x.family) === wanted);
+    // Chrome 有时返回带字重的字体全名，而 Figma 将字族和字重放在两个字段里。
+    if (!choices.length)
+      choices = available.filter((x) => normalized(x.family + x.style) === wanted);
     if (!choices.length) {
       warnings.add(layer.family + " → Inter");
       choices = fonts

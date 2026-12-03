@@ -2,6 +2,7 @@ node_modules/
 out/
 outputs/
 *.orfig
+!examples/carousel/evidence/Carousel.orfig
 *.capture.json
 visual-sources.json
 .env
