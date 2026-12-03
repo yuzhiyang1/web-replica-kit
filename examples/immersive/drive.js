@@ -4,11 +4,19 @@ const renderer = new T.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
 const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(40, 1, 0.1, 220);
-scene.background = new T.Color(0xa6c8c9);
-scene.fog = new T.FogExp2(0xb4cbca, 0.013);
-scene.add(new T.HemisphereLight(0xfff6d7, 0x507784, 2.3));
-const sun = new T.DirectionalLight(0xffe4c1, 2.4);
-sun.position.set(-12, 20, -10);
+scene.background = new T.Color(0x242746);
+scene.fog = new T.FogExp2(0x32325c, 0.024);
+scene.add(new T.HemisphereLight(0xbcb7ff, 0x59476e, 1.15));
+const sun = new T.DirectionalLight(0x9da6ff, 1.65);
+sun.position.set(-18, 24, -10);
+// 月光负责大轮廓；场站灯独立照亮附近的路面和车身。
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFSoftShadowMap;
+sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -28, right: 28, top: 28, bottom: -28, far: 85 });
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.normalBias = 0.035;
 scene.add(sun);
 // 车、测量站及山体全部由此样例的程序几何构成。
 const mat = (color) =>
@@ -16,15 +24,16 @@ const mat = (color) =>
 function shape(parent, geometry, material, x, y, z) {
   const mesh = new T.Mesh(geometry, material);
   mesh.position.set(x, y, z);
+  mesh.castShadow = mesh.receiveShadow = true;
   parent.add(mesh);
   return mesh;
 }
 function box(parent, x, y, z, w, h, d, material) {
   return shape(parent, new T.BoxGeometry(w, h, d), material, x, y, z);
 }
-const sand = mat(0xcead83),
-  salt = mat(0xe4d6bc),
-  stone = mat(0x858e89),
+const sand = mat(0x504a63),
+  salt = mat(0x958aaa),
+  stone = mat(0x666783),
   blue = mat(0x264550),
   orange = mat(0xe05d30),
   ivory = mat(0xffdb99);
@@ -73,6 +82,77 @@ texture.wrapS = texture.wrapT = T.RepeatWrapping;
 texture.repeat.set(5, 5);
 texture.colorSpace = T.SRGBColorSpace;
 salt.map = texture;
+// 耐盐草沿不规则的湿地成簇生长。用实例合批，手机端也只需一次草叶绘制。
+const beds = [[-4.5, 3.7, 2.8], [4.8, 5.4, 2.2], [6.2, -3, 2.9],
+  [-6.8, -5, 3.1], [1.9, -9, 2.8], [-9, 8.8, 3.4], [9, 12, 3]];
+const reedGeo = new T.ConeGeometry(1, 1, 3);
+reedGeo.translate(0, 0.5, 0);
+const reeds = new T.InstancedMesh(reedGeo, mat(0xffffff), beds.length * 160);
+const pose = new T.Object3D();
+const colors = [0x457f7e, 0x657e87, 0x4e6571, 0x797489].map(value => new T.Color(value));
+let blade = 0;
+for (const [cx, cz, radius] of beds) {
+  const bank = shape(scene, new T.IcosahedronGeometry(1, 1), mat(0x4e6367), cx, -0.13, cz);
+  bank.scale.set(radius, 0.43, radius * 0.72);
+  for (let i = 0; i < 160; i++) {
+    const a = random() * Math.PI * 2, r = Math.sqrt(random());
+    pose.position.set(cx + Math.cos(a) * radius * r, 0.08 + 0.2 * (1 - r),
+      cz + Math.sin(a) * radius * r * 0.72);
+    pose.rotation.set(-0.28 + random() * 0.2, a, 0.05 + random() * 0.33);
+    pose.scale.set(0.07 + random() * 0.09, 0.32 + random() * 0.65, 0.1);
+    pose.updateMatrix();
+    reeds.setMatrixAt(blade, pose.matrix);
+    reeds.setColorAt(blade++, colors[i % colors.length]);
+  }
+}
+reeds.receiveShadow = true;
+scene.add(reeds);
+
+// 半球测量舱、分段观测窗和屋顶狭缝构成独立的场站地标。
+const hull = mat(0x7b899b), seam = mat(0x354461);
+const amber = new T.MeshBasicMaterial({ color: 0xffbc70 });
+function observatory(x, z, size) {
+  const pod = new T.Group();
+  pod.position.set(x, 0.06, z);
+  pod.scale.setScalar(size);
+  scene.add(pod);
+  shape(pod, new T.CylinderGeometry(2.2, 2.42, 0.4, 12), seam, 0, 0.2, 0);
+  shape(pod, new T.CylinderGeometry(2, 2, 1.22, 12), hull, 0, 0.98, 0);
+  shape(pod, new T.SphereGeometry(2.08, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), hull, 0, 1.58, 0);
+  const slot = shape(pod, new T.TorusGeometry(2.09, 0.1, 5, 28, Math.PI), seam, 0, 1.58, 0);
+  slot.rotation.y = 0.55;
+  for (let i = 0; i < 12; i++) {
+    const a = (i + 0.5) * Math.PI / 6;
+    const window = box(pod, Math.sin(a) * 1.96, 1.1, Math.cos(a) * 1.96, 0.67, 0.25, 0.06, amber);
+    window.rotation.y = a;
+  }
+}
+observatory(-5.5, -3.2, 1);
+observatory(1.2, -13, 1.3);
+
+// 光晕由径向衰减纹理生成；实际点光源负责近处的暖色照明。
+const glowTile = document.createElement("canvas");
+glowTile.width = glowTile.height = 64;
+const brush = glowTile.getContext("2d");
+const glow = brush.createRadialGradient(32, 32, 0, 32, 32, 32);
+glow.addColorStop(0, "rgba(255,195,108,.85)");
+glow.addColorStop(0.22, "rgba(255,156,74,.45)");
+glow.addColorStop(1, "rgba(255,147,64,0)");
+brush.fillStyle = glow;
+brush.fillRect(0, 0, 64, 64);
+const halo = new T.SpriteMaterial({map: new T.CanvasTexture(glowTile), transparent: true,
+  blending: T.AdditiveBlending, depthWrite: false});
+for (const [x, z] of [[-2.8, -1.7], [3.4, 1.5], [2.7, -7], [-7, 5]]) {
+  box(scene, x, 0.46, z, 0.27, 0.86, 0.27, seam);
+  box(scene, x, 0.98, z, 0.24, 0.2, 0.24, amber);
+  const sprite = new T.Sprite(halo);
+  sprite.position.set(x, 1, z);
+  sprite.scale.setScalar(1.4);
+  scene.add(sprite);
+  const light = new T.PointLight(0xff994f, 15, 6);
+  light.position.set(x, 1.1, z);
+  scene.add(light);
+}
 for (let i = 0; i < 33; i++) {
   const a = i * 2.4,
     r = 50 + 12 * Math.sin(4 * i);
@@ -166,11 +246,16 @@ for (let i = 0; i < 46; i++) {
 }
 const rover = new T.Group();
 scene.add(rover);
-box(rover, 0, 0.66, 0, 1.55, 0.55, 2.65, orange);
-box(rover, 0, 1.13, -0.2, 1.28, 0.65, 1.15, blue);
-box(rover, 0, 1.5, -0.2, 1.45, 0.12, 1.32, ivory);
+// 六轮测绘车使用低底盘、样品箱和旋转扫描头，近景也能辨认车辆用途。
+box(rover, 0, 0.61, 0, 1.48, 0.48, 2.7, hull);
+box(rover, 0, 0.97, -0.62, 1.28, 0.32, 1.02, blue);
+box(rover, 0, 0.99, 0.68, 1.18, 0.36, 0.84, orange);
+for (const x of [-0.41, 0.41]) box(rover, x, 1.18, 0.68, 0.08, 0.04, 0.84, seam);
+shape(rover, new T.CylinderGeometry(0.06, 0.1, 0.78, 8), ivory, 0, 1.4, -0.13);
+const scanner = box(rover, 0, 1.8, -0.13, 0.55, 0.2, 0.28, amber);
+box(rover, 0, 0.72, -1.36, 1.12, 0.11, 0.05, amber);
 for (const x of [-0.76, 0.76])
-  for (const z of [-0.87, 0.87]) {
+  for (const z of [-0.96, 0, 0.96]) {
     const wheel = shape(
       rover,
       new T.CylinderGeometry(0.43, 0.43, 0.36, 16),
@@ -180,7 +265,9 @@ for (const x of [-0.76, 0.76])
       z,
     );
     wheel.rotation.z = Math.PI / 2;
-    box(rover, x * 0.69, 0.78, -1.34, 0.32, 0.17, 0.05, ivory);
+    const hub = shape(rover, new T.CylinderGeometry(0.21, 0.21, 0.05, 8),
+      hull, x + Math.sign(x) * 0.18, 0.43, z);
+    hub.rotation.z = Math.PI / 2;
   }
 const shadow = shape(
   scene,
@@ -196,6 +283,7 @@ const shadow = shape(
   0,
 );
 shadow.rotation.x = -Math.PI / 2;
+shadow.castShadow = false;
 const keys = new Set();
 let speed = 0,
   vertical = 0,
@@ -302,8 +390,9 @@ renderer.setAnimationLoop((now) => {
   vertical = altitude > 0 ? vertical - 10 * dt : 0;
   rover.position.y = 0.05 + altitude;
   shadow.position.set(rover.position.x, 0.052, rover.position.z);
-  camera.position.set(rover.position.x + 10, 10, rover.position.z + 14);
-  camera.lookAt(rover.position.x, 0, rover.position.z - 2);
+  camera.position.set(rover.position.x + 7.6, 10.2, rover.position.z + 10.8);
+  camera.lookAt(rover.position.x, 0, rover.position.z - 0.8);
+  scanner.rotation.y += dt * 1.4;
   const near = stations.find(
     ([x, z]) => Math.hypot(x - rover.position.x, z - rover.position.z) < 6,
   );

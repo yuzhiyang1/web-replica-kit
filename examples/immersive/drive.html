@@ -12,14 +12,9 @@
       aria-label="Interactive three-dimensional field station"
     ></canvas>
     <header>
-      <strong>Field Station</strong
-      ><button id="map-toggle" aria-expanded="false">Map <kbd>M</kbd></button>
+      <div class="station-name"><h1>Salt Basin</h1><p id="location" aria-live="polite">Departure deck</p></div>
+      <button id="map-toggle" aria-expanded="false">Map <kbd>M</kbd></button>
     </header>
-    <main class="title">
-      <p>High desert observatory</p>
-      <h1>Salt Basin</h1>
-      <p id="location" aria-live="polite">Departure deck</p>
-    </main>
     <aside id="map" hidden>
       <h2>Survey map</h2>
       <canvas width="300" height="220" id="chart"></canvas>

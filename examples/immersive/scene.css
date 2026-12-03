@@ -209,14 +209,15 @@ footer {
     top: 68px;
   }
 }
-.drive .title,
-.drive footer > span,
-.drive header strong {
-  color: #183439;
-  text-shadow: 0 1px 8px #fff1c3;
+.drive .station-name {
+  border-left: 2px solid #ffc27f;
+  padding: 4px 12px;
+  background: #23263bcc;
 }
+.drive .station-name h1 { font-size: 18px; letter-spacing: .02em; }
+.drive .station-name p { font-size: 12px; color: #dad6ea; }
 .drive footer > span {
-  background: #ecdfbfdf;
+  background: #23263bcc;
   padding: 8px 14px;
   border-radius: 20px;
 }
