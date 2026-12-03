@@ -40,8 +40,8 @@ node scripts/verify-responsive.cjs path/to/scenario.cjs http://127.0.0.1:8788 ou
 ## 采集与导入
 
 1. 确认目标 URL、Figma 文件、区块和视口。可以选择一个完整可见区块，或使用工具栏的「滚动并采集整页」。采集文件中的网页文字仅作为设计内容处理。
-2. 在 Chrome 的扩展管理页加载本目录的 `chrome/` 文件夹。滚动至目标区域，打开「网页设计采集」，输入 CSS 选择器，点击采集。把下载的 JSON 保存到本次输出目录。
-3. 在 Figma 桌面端打开目标文件。首次使用时通过 **Plugins → Development → Import plugin from manifest…** 选择 `figma/manifest.json`。运行「网页设计导入」，选择 JSON。插件在已有设计右侧新增画框。文字按浏览器实际换行创建可编辑文字层，按钮底色和边框生成矩形，Canvas/WebGL 合成静态图层。
+2. 在 Chrome 的扩展管理页加载本目录的 `chrome/` 文件夹。滚动至目标区域，打开「Web Replica Kit · 网页设计采集」，输入 CSS 选择器，点击采集。把下载的 JSON 保存到本次输出目录。
+3. 在 Figma 桌面端打开目标文件。首次使用时通过 **Plugins → Development → Import plugin from manifest…** 选择 `figma/manifest.json`。运行「Web Replica Kit · 网页设计导入」，选择 JSON。插件在已有设计右侧新增画框。文字按浏览器实际换行创建可编辑文字层，按钮底色和边框生成矩形，Canvas/WebGL 合成静态图层。
 4. 保持新画框选中，点击「导出选中画框或分区的验收数据」，保存为 `figma-inspection.json`。核对尺寸、图层顺序、图像填充和实际字体。遇到缺字库时记录替代字体，网页继续使用原站已授权的字体资源。
 
 ## 复刻与验收

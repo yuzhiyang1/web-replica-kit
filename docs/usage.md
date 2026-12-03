@@ -14,8 +14,8 @@
 1. 运行 `git clone https://github.com/yuzhiyang1/web-replica-kit.git`，然后进入 `web-replica-kit` 目录。
 2. 在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择仓库的 `chrome/` 目录。
 3. 在 **Figma 桌面端**打开一个 Design 文件，从 **Plugins → Development → Import plugin from manifest…** 选择仓库的 `figma/manifest.json`。
-4. 在 Chrome 打开有权采集的网页，将目标区块完整滚入视口。点击「网页设计采集」，输入能命中该区块的 CSS 选择器，例如 `main section`，再点「采集当前可见区域」，保存 `web-design.capture.json`。
-5. 回到 Figma 运行开发插件「网页设计导入」，选择刚保存的 JSON。选中新画框，可通过「导出选中画框或分区的验收数据」下载 `figma-inspection.json`，检查尺寸、图层和实际字体。
+4. 在 Chrome 打开有权采集的网页，将目标区块完整滚入视口。点击「Web Replica Kit · 网页设计采集」，输入能命中该区块的 CSS 选择器，例如 `main section`，再点「采集当前可见区域」，保存 `web-design.capture.json`。
+5. 回到 Figma 运行开发插件「Web Replica Kit · 网页设计导入」，选择刚保存的 JSON。选中新画框，可通过「导出选中画框或分区的验收数据」下载 `figma-inspection.json`，检查尺寸、图层和实际字体。
 
 区块采集保留可编辑文字、底色和边框，Canvas/WebGL 在设计稿里显示为静态图层。「滚动并采集整页」生成的是另一种 JSON，需要先转为下面的整页设计包。
 
@@ -63,7 +63,7 @@ node scripts/full-figma.cjs $out
 node scripts/pack-figma.cjs $out
 ```
 
-在「网页设计导入」中打开 `out/openrouter/OpenRouter.orfig`。Figma 会在分区内创建画框，超过 24,000 px 的页面按段导入。首页主要文字及其他页面标题可编辑，复杂视觉由本轮本地页面分块渲染。
+在「Web Replica Kit · 网页设计导入」中打开 `out/openrouter/OpenRouter.orfig`。Figma 会在分区内创建画框，超过 24,000 px 的页面按段导入。首页主要文字及其他页面标题可编辑，复杂视觉由本轮本地页面分块渲染。
 
 要验收此次导入，在 Figma 图层面板选中整个 **OpenRouter · 全页采集** 分区，在插件中填入当前设计文件的链接，点击导出验收数据。将下载的 **figma-receipt.json** 放进 `out/openrouter/`。选中单个画框时导出的是单画框回执。
 
