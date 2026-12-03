@@ -1,0 +1,2147 @@
+{
+  "source": "https://getbootstrap.com/docs/5.3/examples/carousel/",
+  "local": "http://127.0.0.1:9291",
+  "browser": "158.0.8127.91",
+  "checkedAt": "2026-12-03T05:17:03.623Z",
+  "profiles": {
+    "desktop": {
+      "device": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "isMobile": false,
+        "hasTouch": false
+      },
+      "reference": {
+        "states": {
+          "initial": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "stage": {
+                "text": "Example headline. Some representative placeholder content for the first slide of the carousel. Sign up today Previous Next",
+                "rect": [
+                  0,
+                  48,
+                  1440,
+                  512
+                ],
+                "style": [
+                  "block",
+                  "relative",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "title": {
+                "text": "Example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  60,
+                  624,
+                  440,
+                  328.390625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "feature": {
+                "text": "First featurette heading. It’ll blow your mind. Some great placeholder content for the first featurette here. Imagine some exciting prose here. 500x500",
+                "rect": [
+                  60,
+                  1137.390625,
+                  1320,
+                  500
+                ],
+                "style": [
+                  "flex",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "first": true,
+              "responsiveNav": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            },
+            "screenshot": "desktop-original-initial.png"
+          },
+          "cta-hover": {
+            "nodes": {
+              "cta": {
+                "text": "Sign up today",
+                "rect": [
+                  216,
+                  424,
+                  167.359375,
+                  48
+                ],
+                "style": [
+                  "inline-block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "20px",
+                  "400",
+                  "30px",
+                  "rgb(255, 255, 255)",
+                  "rgb(11, 94, 215)",
+                  "0.15s, 0.15s, 0.15s, 0.15s",
+                  "ease-in-out, ease-in-out, ease-in-out, ease-in-out"
+                ]
+              }
+            },
+            "facts": {
+              "colorChanged": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "hover-pauses": {
+            "nodes": {
+              "title": {
+                "text": "Example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "stillFirst": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {
+              "waitMs": 5400
+            },
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "leave-resumes": {
+            "nodes": {
+              "title": {
+                "text": "Another example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "second": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "arrow-transition": {
+            "nodes": {
+              "title": {
+                "text": "One more for good measure.",
+                "rect": [
+                  216.0003204345703,
+                  320,
+                  1008.0000610351562,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "slide": {
+                "text": "One more for good measure. Some representative placeholder content for the third slide of this carousel. Browse gallery",
+                "rect": [
+                  0,
+                  48,
+                  1440,
+                  512
+                ],
+                "style": [
+                  "block",
+                  "relative",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0.6s",
+                  "ease-in-out"
+                ]
+              }
+            },
+            "facts": {
+              "movingLeft": true,
+              "third": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {
+              "translateX": [
+                0,
+                -2.0823,
+                -8.48311,
+                -19.4286,
+                -34.9232
+              ]
+            },
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "keyboard": {
+            "nodes": {
+              "title": {
+                "text": "Another example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "second": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "theme": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  60,
+                  624,
+                  440,
+                  328.390625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "dark": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "scroll-down": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "moved": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 960
+            }
+          },
+          "scroll-up": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "reversed": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "page-bottom": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "footer": {
+                "text": "Back to top © 2017–2026 Company, Inc. · Privacy · Terms",
+                "rect": [
+                  60,
+                  812.390625,
+                  1320,
+                  24
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "back": {
+                "text": "Back to top",
+                "rect": [
+                  1280.6875,
+                  814.390625,
+                  87.3125,
+                  20
+                ],
+                "style": [
+                  "inline",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(110, 168, 254)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "atBottom": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 2308
+            }
+          }
+        },
+        "errors": []
+      },
+      "replica": {
+        "states": {
+          "initial": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "stage": {
+                "text": "Example headline. Some representative placeholder content for the first slide of the carousel. Sign up today Previous Next",
+                "rect": [
+                  0,
+                  48,
+                  1440,
+                  512
+                ],
+                "style": [
+                  "block",
+                  "relative",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "title": {
+                "text": "Example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  60,
+                  624,
+                  440,
+                  328.390625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "feature": {
+                "text": "First featurette heading. It’ll blow your mind. Some great placeholder content for the first featurette here. Imagine some exciting prose here. 500x500",
+                "rect": [
+                  60,
+                  1137.390625,
+                  1320,
+                  500
+                ],
+                "style": [
+                  "flex",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "first": true,
+              "responsiveNav": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            },
+            "screenshot": "desktop-local-initial.png"
+          },
+          "cta-hover": {
+            "nodes": {
+              "cta": {
+                "text": "Sign up today",
+                "rect": [
+                  216,
+                  424,
+                  167.359375,
+                  48
+                ],
+                "style": [
+                  "inline-block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "20px",
+                  "400",
+                  "30px",
+                  "rgb(255, 255, 255)",
+                  "rgb(11, 94, 215)",
+                  "0.15s, 0.15s, 0.15s, 0.15s",
+                  "ease-in-out, ease-in-out, ease-in-out, ease-in-out"
+                ]
+              }
+            },
+            "facts": {
+              "colorChanged": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "hover-pauses": {
+            "nodes": {
+              "title": {
+                "text": "Example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "stillFirst": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {
+              "waitMs": 5400
+            },
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "leave-resumes": {
+            "nodes": {
+              "title": {
+                "text": "Another example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "second": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "arrow-transition": {
+            "nodes": {
+              "title": {
+                "text": "One more for good measure.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "slide": {
+                "text": "One more for good measure. Some representative placeholder content for the third slide of this carousel. Browse gallery",
+                "rect": [
+                  0,
+                  48,
+                  1440,
+                  512
+                ],
+                "style": [
+                  "block",
+                  "relative",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0.6s",
+                  "ease-in-out"
+                ]
+              }
+            },
+            "facts": {
+              "movingLeft": true,
+              "third": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {
+              "translateX": [
+                -2.13985,
+                -8.67035,
+                -19.6347,
+                -35.31,
+                -55.6259
+              ]
+            },
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "keyboard": {
+            "nodes": {
+              "title": {
+                "text": "Another example headline.",
+                "rect": [
+                  216,
+                  320,
+                  1008,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "40px",
+                  "500",
+                  "48px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "second": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "theme": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  60,
+                  624,
+                  440,
+                  328.390625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "dark": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "scroll-down": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "moved": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 960
+            }
+          },
+          "scroll-up": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "reversed": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 0
+            }
+          },
+          "page-bottom": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  1440,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "footer": {
+                "text": "Back to top © 2017–2026 Company, Inc. · Privacy · Terms",
+                "rect": [
+                  60,
+                  812.390625,
+                  1320,
+                  24
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "back": {
+                "text": "Back to top",
+                "rect": [
+                  1280.6875,
+                  814.390625,
+                  87.3125,
+                  20
+                ],
+                "style": [
+                  "inline",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(110, 168, 254)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "atBottom": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 3208,
+              "scrollY": 2308
+            }
+          }
+        },
+        "errors": []
+      },
+      "pass": true,
+      "failures": [],
+      "checks": [
+        {
+          "name": "initial",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "cta-hover",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "hover-pauses",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "leave-resumes",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "arrow-transition",
+          "pass": true,
+          "maxErrorPx": 0.0003204345703125,
+          "issues": []
+        },
+        {
+          "name": "keyboard",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "theme",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "scroll-down",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "scroll-up",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "page-bottom",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        }
+      ]
+    },
+    "mobile": {
+      "device": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "isMobile": true,
+        "hasTouch": true
+      },
+      "reference": {
+        "states": {
+          "initial": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "stage": {
+                "text": "Example headline. Some representative placeholder content for the first slide of the carousel. Sign up today Previous Next",
+                "rect": [
+                  0,
+                  48,
+                  390,
+                  512
+                ],
+                "style": [
+                  "block",
+                  "relative",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "title": {
+                "text": "Example headline.",
+                "rect": [
+                  58.5,
+                  298.59375,
+                  273,
+                  33.40625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "27.85px",
+                  "500",
+                  "33.42px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  0,
+                  624,
+                  390,
+                  319.640625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "feature": {
+                "text": "First featurette heading. It’ll blow your mind. Some great placeholder content for the first featurette here. Imagine some exciting prose here. 500x500",
+                "rect": [
+                  0,
+                  1791.921875,
+                  390,
+                  529.40625
+                ],
+                "style": [
+                  "flex",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "first": true,
+              "responsiveNav": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            },
+            "screenshot": "mobile-original-initial.png"
+          },
+          "menu-open": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  222
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "menu": {
+                "text": "Home Link Disabled Search",
+                "rect": [
+                  12,
+                  48,
+                  366,
+                  166
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "input": {
+                "text": "",
+                "rect": [
+                  12,
+                  176,
+                  281.078125,
+                  38
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0.15s, 0.15s",
+                  "ease-in-out, ease-in-out"
+                ]
+              }
+            },
+            "facts": {
+              "expanded": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            },
+            "screenshot": "mobile-original-menu-open.png"
+          },
+          "menu-closed": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "collapsed": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "swipe-slide": {
+            "nodes": {
+              "title": {
+                "text": "Another example headline.",
+                "rect": [
+                  58.5,
+                  265.1875,
+                  273,
+                  66.8125
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "27.85px",
+                  "500",
+                  "33.42px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "second": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "dark-theme": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  0,
+                  624,
+                  390,
+                  319.640625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "dark": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "scroll-down": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "moved": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 407
+            }
+          },
+          "scroll-up": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "reversed": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "page-bottom": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "footer": {
+                "text": "Back to top © 2017–2026 Company, Inc. · Privacy · Terms",
+                "rect": [
+                  0,
+                  732.4375,
+                  390,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "back": {
+                "text": "Back to top",
+                "rect": [
+                  290.6875,
+                  734.4375,
+                  87.3125,
+                  20
+                ],
+                "style": [
+                  "inline",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(110, 168, 254)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "atBottom": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 3226
+            }
+          }
+        },
+        "errors": []
+      },
+      "replica": {
+        "states": {
+          "initial": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "stage": {
+                "text": "Example headline. Some representative placeholder content for the first slide of the carousel. Sign up today Previous Next",
+                "rect": [
+                  0,
+                  48,
+                  390,
+                  512
+                ],
+                "style": [
+                  "block",
+                  "relative",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "title": {
+                "text": "Example headline.",
+                "rect": [
+                  58.5,
+                  298.59375,
+                  273,
+                  33.40625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "27.85px",
+                  "500",
+                  "33.42px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  0,
+                  624,
+                  390,
+                  319.640625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "feature": {
+                "text": "First featurette heading. It’ll blow your mind. Some great placeholder content for the first featurette here. Imagine some exciting prose here. 500x500",
+                "rect": [
+                  0,
+                  1791.921875,
+                  390,
+                  529.40625
+                ],
+                "style": [
+                  "flex",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "first": true,
+              "responsiveNav": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            },
+            "screenshot": "mobile-local-initial.png"
+          },
+          "menu-open": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel Home Link Disabled Search",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  222
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "menu": {
+                "text": "Home Link Disabled Search",
+                "rect": [
+                  12,
+                  48,
+                  366,
+                  166
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "input": {
+                "text": "",
+                "rect": [
+                  12,
+                  176,
+                  281.078125,
+                  38
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0.15s, 0.15s",
+                  "ease-in-out, ease-in-out"
+                ]
+              }
+            },
+            "facts": {
+              "expanded": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            },
+            "screenshot": "mobile-local-menu-open.png"
+          },
+          "menu-closed": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(33, 37, 41)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "collapsed": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "swipe-slide": {
+            "nodes": {
+              "title": {
+                "text": "Another example headline.",
+                "rect": [
+                  58.5,
+                  265.1875,
+                  273,
+                  66.8125
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "27.85px",
+                  "500",
+                  "33.42px",
+                  "rgb(255, 255, 255)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "second": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "dark-theme": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "card": {
+                "text": "Heading Some representative placeholder content for the three columns of text below the carousel. This is the first column. View details »",
+                "rect": [
+                  0,
+                  624,
+                  390,
+                  319.640625
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "dark": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "scroll-down": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "moved": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 748
+            }
+          },
+          "scroll-up": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "reversed": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 0
+            }
+          },
+          "page-bottom": {
+            "nodes": {
+              "nav": {
+                "text": "Carousel",
+                "rect": [
+                  0,
+                  0,
+                  390,
+                  56
+                ],
+                "style": [
+                  "flex",
+                  "fixed",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgb(33, 37, 41)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "footer": {
+                "text": "Back to top © 2017–2026 Company, Inc. · Privacy · Terms",
+                "rect": [
+                  0,
+                  732.4375,
+                  390,
+                  48
+                ],
+                "style": [
+                  "block",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(222, 226, 230)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              },
+              "back": {
+                "text": "Back to top",
+                "rect": [
+                  290.6875,
+                  734.4375,
+                  87.3125,
+                  20
+                ],
+                "style": [
+                  "inline",
+                  "static",
+                  "system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", \"Noto Sans\", \"Liberation Sans\", Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+                  "16px",
+                  "400",
+                  "24px",
+                  "rgb(110, 168, 254)",
+                  "rgba(0, 0, 0, 0)",
+                  "0s",
+                  "ease"
+                ]
+              }
+            },
+            "facts": {
+              "atBottom": true,
+              "pinned": true,
+              "noHorizontalOverflow": true
+            },
+            "observations": {},
+            "page": {
+              "height": 4070,
+              "scrollY": 3226
+            }
+          }
+        },
+        "errors": []
+      },
+      "pass": true,
+      "failures": [],
+      "checks": [
+        {
+          "name": "initial",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "menu-open",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "menu-closed",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "swipe-slide",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "dark-theme",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "scroll-down",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "scroll-up",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        },
+        {
+          "name": "page-bottom",
+          "pass": true,
+          "maxErrorPx": 0,
+          "issues": []
+        }
+      ]
+    }
+  },
+  "pass": true
+}

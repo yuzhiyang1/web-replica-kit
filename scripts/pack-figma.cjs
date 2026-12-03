@@ -7,7 +7,9 @@ const fs = require("node:fs/promises"),
   const files = (await fs.readdir(dir))
     .filter((f) => f.endsWith(".json"))
     .sort();
-  const out = await fs.open(path.join(root, "OpenRouter.orfig"), "w");
+  const name=process.argv[3] || "OpenRouter.orfig";
+  if(path.basename(name)!==name || !name.endsWith(".orfig")) throw Error("需要 .orfig 文件名");
+  const out = await fs.open(path.join(root,name), "w");
   try {
     await out.write(
       JSON.stringify({ format: "web-to-figma/2", count: files.length }) + "\n",

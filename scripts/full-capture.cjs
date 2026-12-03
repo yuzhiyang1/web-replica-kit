@@ -1,4 +1,4 @@
-const { chromium } = require("playwright");
+const {openCaptureBrowser, collectPage} = require("./lib/extension-page.cjs");
 const fs = require("node:fs/promises"),
   path = require("node:path"),
   { gzipSync, gunzipSync } = require("node:zlib");
@@ -44,19 +44,6 @@ async function run() {
       : routes;
   let browser;
   const errors = [];
-  async function launch() {
-    return chromium.launchPersistentContext("", {
-      channel: "chromium",
-      headless: process.env.HEADED_QA !== '1',
-      viewport: { width: 1440, height: 900 },
-      colorScheme: "dark",
-      ignoreDefaultArgs: ["--disable-extensions"],
-      args: [
-        "--enable-unsafe-extension-debugging",
-        "--load-extension=" + path.resolve(__dirname, "../chrome"),
-      ],
-    });
-  }
   try {
     for (const [index, route] of jobs.entries()) {
       if (!selected.length && (await fs.stat(file(route)).catch(() => null)))
@@ -64,7 +51,7 @@ async function run() {
       console.log("采集", index + 1, jobs.length, route);
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          if (!browser) browser = await launch();
+          if (!browser) browser = await openCaptureBrowser({viewport:{width:1440,height:900},colorScheme:"dark"});
           const page = browser.pages()[0];
           const response = await page.goto(base + route, {
             waitUntil: "domcontentloaded",
@@ -74,29 +61,7 @@ async function run() {
           await page.waitForTimeout(950);
           if (response?.status() >= 400)
             throw Error("HTTP " + response.status());
-          const session = await browser.browser().newBrowserCDPSession();
-          const { targetInfos } = await session.send("Target.getTargets", {
-            filter: [{ type: "tab" }],
-          });
-          const target =
-            targetInfos.find((t) => t.url === page.url()) || targetInfos[0];
-          const worker =
-            browser
-              .serviceWorkers()
-              .find((w) => w.url().endsWith("/worker.js")) ||
-            (await browser.waitForEvent("serviceworker", { timeout: 15000 }));
-          await session.send("Extensions.triggerAction", {
-            id: new URL(worker.url()).host,
-            targetId: target.targetId,
-          });
-          // 使用真实扩展采集入口。批处理通过 worker 取回输出，避免下载弹窗阻塞后续路由。
-          const data = await worker.evaluate(async () => {
-            const [tab] = await chrome.tabs.query({
-              active: true,
-              lastFocusedWindow: true,
-            });
-            return exportFullTab(tab.id);
-          });
+          const data = await collectPage(browser,page);
           if (!data.nodes?.length) throw Error("空页面");
           data.requestedRoute = route;
           data.httpStatus = response?.status();
@@ -119,7 +84,6 @@ async function run() {
             encoded.length,
             data.scrolls.map((s) => s.atBottom),
           );
-          await session.detach();
           break;
         } catch (e) {
           console.error("失败", route, e.message);

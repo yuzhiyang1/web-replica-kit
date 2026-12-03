@@ -109,8 +109,10 @@ async function main() {
         continue;
       console.log("排版", item.route);
       const page = await browser.newPage({
-        viewport: { width: 1440, height: 900 },
-        colorScheme: "dark",
+        viewport: item.viewport || { width: 1440, height: 900 },
+        isMobile: item.isMobile || false,
+        hasTouch: item.isMobile || false,
+        colorScheme: item.colorScheme || "dark",
         reducedMotion: "reduce",
       });
       await page.goto(origin + item.route, {
@@ -178,7 +180,7 @@ async function main() {
           if (t.y >= start && t.y < start + h)
             layers.push({ ...t, y: t.y - start });
         const name =
-          item.route +
+          (item.name && item.viewport ? item.name : item.route) +
           (height > 24000
             ? " · " + part + "/" + Math.ceil(height / 24000)
             : "");
@@ -187,11 +189,11 @@ async function main() {
           name,
           width,
           height: h,
-          background: [3, 8, 10, 255],
+          background: item.background || [3, 8, 10, 255],
           assets: images,
           layers,
-          batch: "OpenRouter · 全页采集",
-          partKey: key + "-" + part,
+          batch: item.batch || "OpenRouter · 全页采集",
+          partKey: (item.viewport ? key + "-" + item.viewport.width : key) + "-" + part,
         };
         packet.signature = crypto
           .createHash("sha256")

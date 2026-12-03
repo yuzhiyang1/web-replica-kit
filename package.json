@@ -5,5 +5,8 @@
   "type": "commonjs",
   "devDependencies": {
     "playwright": "^1.59.0"
+  },
+  "scripts": {
+    "demo:carousel": "node examples/carousel/run.cjs"
   }
 }
