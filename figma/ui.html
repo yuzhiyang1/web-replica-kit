@@ -1,0 +1,143 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  body {
+    font: 14px system-ui;
+    padding: 12px;
+  }
+  button {
+    margin-top: 14px;
+  }
+  p {
+    line-height: 1.5;
+  }
+</style>
+<p>选择 Chrome 导出的设计采集文件</p>
+<input type="file" accept=".json,.orfig" multiple />
+<div><label>整站回执使用的 Figma 文件链接 <input id="file-url" type="url" placeholder="https://www.figma.com/design/…" /></label></div>
+<div><button id="inspect">导出选中画框或分区的验收数据</button></div>
+<p role="status"></p>
+<script>
+  // 导入只读本机文件，验收文件从当前 Figma 画框重新读取。
+  const input = document.querySelector("input"),
+    status = document.querySelector("[role=status]");
+  let queue = [],
+    done = 0,
+    total = 0,
+    stream = null;
+  // 逐行读一张画框，避免将一百多 MB 的整站设计一次性送入 Figma 沙盒。
+  async function* records(file) {
+    const reader = file.stream().getReader(),
+      decoder = new TextDecoder();
+    let pending = "";
+    try {
+      while (true) {
+        const chunk = await reader.read();
+        pending += chunk.done
+          ? decoder.decode()
+          : decoder.decode(chunk.value, { stream: true });
+        let end;
+        while ((end = pending.indexOf("\n")) >= 0) {
+          const line = pending.slice(0, end);
+          pending = pending.slice(end + 1);
+          if (line) yield JSON.parse(line);
+        }
+        if (chunk.done) {
+          if (pending.trim()) yield JSON.parse(pending);
+          break;
+        }
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  }
+  async function nextFile() {
+    try {
+      let capture;
+      if (stream) {
+        const record = await stream.next();
+        if (record.done) {
+          stream = null;
+          input.disabled = false;
+          return;
+        }
+        capture = record.value;
+      } else {
+        const file = queue.shift();
+        if (!file) return;
+        if (file.size > 30 * 1024 * 1024) throw Error("单画框文件超过 30 MB");
+        capture = JSON.parse(await file.text());
+      }
+      if (capture.version === 2)
+        throw Error(
+          "请先用 Skill 的 full-figma.cjs 将整页转换为自包含的 Figma 设计包",
+        );
+      input.disabled = true;
+      parent.postMessage({ pluginMessage: { type: "import", capture } }, "*");
+    } catch (error) {
+      status.textContent = error.message;
+      input.disabled = false;
+      stream = null;
+    }
+  }
+  input.onchange = async () => {
+    try {
+      queue = Array.from(input.files);
+      stream = null;
+      total = queue.length;
+      done = 0;
+      if (queue.length === 1 && queue[0].name.endsWith(".orfig")) {
+        stream = records(queue.shift());
+        const first = await stream.next();
+        if (first.value?.format !== "web-to-figma/2") throw Error("无效设计包");
+        total = first.value.count;
+      }
+      status.textContent = "正在导入 " + total + " 个画框";
+      await nextFile();
+    } catch (e) {
+      status.textContent = e.message;
+    }
+  };
+  document.querySelector("#inspect").onclick = () =>
+    parent.postMessage({ pluginMessage: { type: "inspect", fileUrl: document.querySelector("#file-url").value } }, "*");
+  window.onmessage = (event) => {
+    const message = event.data && event.data.pluginMessage;
+    if (!message || typeof message !== "object") return;
+    if (message.completed) {
+      done++;
+      status.textContent =
+        "已导入 " +
+        done +
+        " / " +
+        total +
+        " · " +
+        (message.name || "画框") +
+        " · " +
+        message.layers +
+        " 层";
+      if (queue.length || stream) {
+        nextFile();
+        return;
+      }
+    }
+    input.disabled = false;
+    if (message.status) status.textContent = message.status;
+    if (!message.receipt) return;
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(
+      new Blob([JSON.stringify(message.receipt, null, 2)], {
+        type: "application/json",
+      }),
+    );
+    const section = Array.isArray(message.receipt.frames);
+    link.download = section ? "figma-receipt.json" : "figma-inspection.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    status.textContent = section ? "已读取分区，共 " + message.receipt.frames.length + " 个画框" :
+      "已读取画框 " +
+      message.receipt.id +
+      "，共 " +
+      message.receipt.layers.length +
+      " 层";
+  };
+</script>

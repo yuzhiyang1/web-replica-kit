@@ -1,0 +1,9 @@
+{
+  "name": "web-to-figma",
+  "version": "0.3.0",
+  "private": true,
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.59.0"
+  }
+}
