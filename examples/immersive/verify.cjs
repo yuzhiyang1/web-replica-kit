@@ -27,6 +27,14 @@ async function measure(url, reference) {
   const context = await openCaptureBrowser(device),
     page = context.pages()[0];
   const r = { url, checks: {}, errors: [], failedResourceHosts: {} };
+  const geometryRequests = new Set();
+  // 独立记录成功响应（含素材 CDN）的路径，查询参数不写入报告。
+  page.on("response", res => {
+    const u = new URL(res.url());
+    if (res.ok() && /^https?:$/.test(u.protocol) && !u.username && !u.password &&
+        /\.(glb|gltf|ktx2?|buf|wasm|exr|hdr)$/i.test(u.pathname))
+      geometryRequests.add(u.origin + u.pathname);
+  });
   page.setDefaultTimeout(12000);
   const mark = (key, pass, details) => {
     r.checks[key] = { pass: !!pass, details };
@@ -257,6 +265,15 @@ async function measure(url, reference) {
     }
     // 点击、滚动可能让标签停在其他状态，报告记录采集时机。
     if (reference) {
+      const graphics = await collectPage(context, page, "graphics");
+      const captured = new Set(graphics.resources.map(item => item.url));
+      const missing = [...geometryRequests].filter(request => !captured.has(request));
+      r.graphicsInventory = {
+        files:graphics.files, resources:graphics.resources, skipped:graphics.skipped,
+        observed:geometryRequests.size, missing
+      };
+      mark("graphicsInventory", geometryRequests.size > 0 && !missing.length &&
+        graphics.files.some(f => f.hasSource), {observed:geometryRequests.size, missing});
       const cap = await collectPage(context, page);
       await fs.writeFile(
         path.join(out, label + ".json.gz"),
@@ -302,6 +319,7 @@ async function measure(url, reference) {
     profile,
     date: new Date().toISOString(),
     scope: "互动机制验证；视觉与场景资产独立制作",
+    visualReplica: {status:"not-delivered", reason:"本地为原创场景"},
   };
   for (const [side, url] of [
     ["local", local],
@@ -346,6 +364,7 @@ async function measure(url, reference) {
   const passed = ["source", "local"].every(
     (side) =>
       !results[side].error &&
+      (side !== "source" || results[side].checks.graphicsInventory?.pass) &&
       required.every((k) => results[side].checks[k]?.pass),
   );
   results.pass =

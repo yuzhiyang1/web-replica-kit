@@ -14,7 +14,7 @@ async function openCaptureBrowser(device) {
     ],
   });
 }
-async function collectPage(context, page) {
+async function collectPage(context, page, mode = "full") {
   await page.bringToFront();
   const session = await context.browser().newBrowserCDPSession();
   try {
@@ -32,14 +32,19 @@ async function collectPage(context, page) {
       id: new URL(worker.url()).host,
       targetId: target.targetId,
     });
-    return await worker.evaluate(async (url) => {
+    return await worker.evaluate(async ({url, mode}) => {
       const [tab] = await chrome.tabs.query({
         active: true,
         lastFocusedWindow: true,
       });
       if (tab.url !== url) throw Error("活动标签已切换");
+      if (mode === "graphics") {
+        const data = await exportGraphicsTab(tab.id);
+        // 技术验收只持久化路径、来源标记及散列；原始正文保留在扩展进程内。
+        return {...data, files:data.files.map(({source, ...file}) => ({...file, hasSource:!!source}))};
+      }
       return exportFullTab(tab.id);
-    }, page.url());
+    }, {url:page.url(), mode});
   } finally {
     await session.detach();
   }

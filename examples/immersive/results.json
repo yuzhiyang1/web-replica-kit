@@ -3,24 +3,23 @@
   "profiles": {
     "desktop": {
       "drive": {
-        "pass": true,
-        "measuredAt": "2026-12-03T05:57:26.369Z",
+        "measuredAt": "2026-12-03T06:41:13.093Z",
         "source": {
           "api": [
             "webgpu"
           ],
           "glDrawDelta": 0,
-          "queueSubmitDelta": 209,
+          "queueSubmitDelta": 216,
           "vehicle": {
             "before": [
               70.8,
               69.8
             ],
             "after": [
-              73.4,
+              74,
               71.4
             ],
-            "distance": 3.0528675044947615,
+            "distance": 3.5777087639996696,
             "unit": "map-percent"
           },
           "mapOpened": true
@@ -29,7 +28,7 @@
           "api": [
             "webgl2"
           ],
-          "glDrawDelta": 4920,
+          "glDrawDelta": 15456,
           "queueSubmitDelta": 0,
           "vehicle": {
             "before": [
@@ -38,9 +37,9 @@
             ],
             "after": [
               0,
-              -18.849413321085233
+              -18.71230652723188
             ],
-            "distance": 18.849413321085233,
+            "distance": 18.71230652723188,
             "unit": "scene-units"
           },
           "mapOpened": true
@@ -51,6 +50,22 @@
             true
           ],
           "phase": "after-input"
+        },
+        "interactionPass": true,
+        "visualReplica": {
+          "status": "not-delivered",
+          "reason": "本地为原创场景"
+        },
+        "graphicsInventory": {
+          "scripts": 5,
+          "networkPaths": 58,
+          "missing": [],
+          "resourceTypes": {
+            "texture": 33,
+            "model": 22,
+            "wasm": 3,
+            "image": 5
+          }
         }
       },
       "independentStudio": {
@@ -75,20 +90,35 @@
       },
       "licensedLusion": {
         "pass": true,
-        "measuredAt": "2026-12-03T06:13:21.549Z",
+        "measuredAt": "2026-12-03T06:37:17.910Z",
         "browser": "158.0.8127.91",
         "checks": {
           "ready": {
             "pass": true,
             "maxRectError": 0
           },
+          "readyPrograms": {
+            "pass": true,
+            "source": 14,
+            "local": 14
+          },
           "menu": {
             "pass": true,
             "maxRectError": 0
           },
+          "menuPrograms": {
+            "pass": true,
+            "source": 14,
+            "local": 14
+          },
           "scroll": {
             "pass": true,
             "maxRectError": 0
+          },
+          "scrollPrograms": {
+            "pass": true,
+            "source": 16,
+            "local": 16
           },
           "activeRender": {
             "pass": true
@@ -129,24 +159,23 @@
     },
     "mobile": {
       "drive": {
-        "pass": true,
-        "measuredAt": "2026-12-03T05:56:09.448Z",
+        "measuredAt": "2026-12-03T06:42:21.950Z",
         "source": {
           "api": [
             "webgpu"
           ],
           "glDrawDelta": 0,
-          "queueSubmitDelta": 352,
+          "queueSubmitDelta": 638,
           "vehicle": {
             "before": [
               70.8,
               69.8
             ],
             "after": [
-              75.5,
-              73.4
+              74.5,
+              72.9
             ],
-            "distance": 5.92030404624628,
+            "distance": 4.827007354458876,
             "unit": "map-percent"
           },
           "mapOpened": true
@@ -155,7 +184,7 @@
           "api": [
             "webgl2"
           ],
-          "glDrawDelta": 2408,
+          "glDrawDelta": 15456,
           "queueSubmitDelta": 0,
           "vehicle": {
             "before": [
@@ -164,9 +193,9 @@
             ],
             "after": [
               0,
-              -23.4798207507234
+              -23.38490348823254
             ],
-            "distance": 23.4798207507234,
+            "distance": 23.38490348823254,
             "unit": "scene-units"
           },
           "mapOpened": true
@@ -177,6 +206,22 @@
             true
           ],
           "phase": "after-input"
+        },
+        "interactionPass": true,
+        "visualReplica": {
+          "status": "not-delivered",
+          "reason": "本地为原创场景"
+        },
+        "graphicsInventory": {
+          "scripts": 5,
+          "networkPaths": 58,
+          "missing": [],
+          "resourceTypes": {
+            "texture": 33,
+            "model": 22,
+            "wasm": 3,
+            "image": 5
+          }
         }
       },
       "independentStudio": {
@@ -189,26 +234,41 @@
           "local": [
             300
           ],
-          "maxErrorPx": 0.000030517578125,
+          "maxErrorPx": 3.0517578125e-05,
           "pass": true
         }
       },
       "licensedLusion": {
         "pass": true,
-        "measuredAt": "2026-12-03T06:13:22.110Z",
+        "measuredAt": "2026-12-03T06:38:25.949Z",
         "browser": "158.0.8127.91",
         "checks": {
           "ready": {
             "pass": true,
             "maxRectError": 0
           },
+          "readyPrograms": {
+            "pass": true,
+            "source": 11,
+            "local": 11
+          },
           "menu": {
             "pass": true,
             "maxRectError": 0
           },
+          "menuPrograms": {
+            "pass": true,
+            "source": 11,
+            "local": 11
+          },
           "scroll": {
             "pass": true,
             "maxRectError": 0
+          },
+          "scrollPrograms": {
+            "pass": true,
+            "source": 13,
+            "local": 13
           },
           "activeRender": {
             "pass": true
@@ -249,10 +309,25 @@
     }
   },
   "assets": {
-    "checkedAt": "2026-12-03T06:08:12.936Z",
+    "checkedAt": "2026-12-03T06:39:34.233Z",
     "files": 109,
     "bytes": 19668922,
     "mediaRanges": 2,
     "errors": []
+  },
+  "freshCapture": {
+    "entries": 110,
+    "manifestMatchesTestedSite": true,
+    "allFilesMatchSha256": true
+  },
+  "lusionDesktopGraphicsInventory": {
+    "networkPaths": 21,
+    "missing": [],
+    "resourceTypes": {
+      "image": 49,
+      "buffer": 20,
+      "texture": 1,
+      "video": 1
+    }
   }
 }

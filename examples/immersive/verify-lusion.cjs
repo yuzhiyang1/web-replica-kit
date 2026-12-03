@@ -2,6 +2,7 @@ const fs = require("node:fs/promises"),
   path = require("node:path"),
   { chromium, devices } = require("playwright");
 const { observeRendering } = require("../../scripts/lib/render-activity.cjs");
+const { observeDrawnPrograms } = require("../../scripts/lib/drawn-programs.cjs");
 const profile = process.argv[2] || "desktop",
   out = path.resolve(process.argv[3] || "out/lusion");
 if (!["desktop", "mobile"].includes(profile))
@@ -25,6 +26,7 @@ async function measure(browser, url, offline) {
   page.setDefaultTimeout(15000);
   try {
     await ctx.addInitScript(observeRendering);
+    await ctx.addInitScript(observeDrawnPrograms);
     // 断开外网时保留本机回环服务。禁止 Service Worker 绕过网络计数。
     if (offline)
       await ctx.route("**/*", (route) => {
@@ -93,7 +95,7 @@ async function measure(browser, url, offline) {
     if (stable < 5)
       throw Error("首屏导航未完成入场 " + JSON.stringify(previous));
     const stage = () =>
-      page.evaluate(() => {
+      page.evaluate(async () => {
         const nodes = {};
         for (const selector of [
           "h1",
@@ -123,6 +125,7 @@ async function measure(browser, url, offline) {
             document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2),
           ),
           graphics: window.readRenderActivity(),
+          programs: await window.sampleDrawnPrograms("#canvas"),
         };
       });
     r.states.ready = await stage();
@@ -297,6 +300,13 @@ async function measure(browser, url, offline) {
             x.menuHit === (name === "menu") &&
             y.menuHit === (name === "menu"),
           maxRectError: err,
+        };
+        // 菜单可能遮住画布而暂停绘制；首屏与滚动状态必须测到实际程序。
+        checks[name + "Programs"] = {
+          pass: !x.programs.unidentified && !y.programs.unidentified &&
+            (name === "menu" || x.programs.hashes.length > 0) &&
+            JSON.stringify(x.programs.hashes) === JSON.stringify(y.programs.hashes),
+          source: x.programs.hashes.length, local: y.programs.hashes.length,
         };
       }
       const draw = (s) =>

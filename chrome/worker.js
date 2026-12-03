@@ -72,6 +72,14 @@ async function exportTab(tabId, selector) {
   return data;
 }
 const capturing = new Set();
+// 弹窗与批量复测使用同一入口；采集权限仍来自当前标签的工具栏操作。
+async function exportGraphicsTab(tabId) {
+  const [v] = await chrome.scripting.executeScript({
+    target: {tabId}, func: captureVisualSources,
+  });
+  if (!v?.result) throw Error("绘图资源采集失败");
+  return v.result;
+}
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   if (sender.id !== chrome.runtime.id || msg.type !== "capture") return;
   if (capturing.has(msg.tabId)) {
@@ -80,15 +88,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   }
   capturing.add(msg.tabId);
   (msg.visual
-    ? chrome.scripting
-        .executeScript({
-          target: { tabId: msg.tabId },
-          func: captureVisualSources,
-        })
-        .then(([v]) => {
-          if (!v?.result) throw Error("绘图资源采集失败");
-          return v.result;
-        })
+    ? exportGraphicsTab(msg.tabId)
     : msg.fullPage
       ? exportFullTab(msg.tabId)
       : exportTab(msg.tabId, msg.selector)

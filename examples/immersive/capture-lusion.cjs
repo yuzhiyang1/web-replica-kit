@@ -73,6 +73,12 @@ async function inventory(profile) {
       last = y;
     }
     await page.waitForTimeout(1800);
+    const graphics = await collectPage(context, page, "graphics");
+    await fs.writeFile(path.join(out, profile + "-graphics.json"), JSON.stringify(graphics, null, 2));
+    // 扩展清单补充本次已看到的素材。带参数的版本沿用网络监听中的原始 URL。
+    for (const item of [...graphics.files, ...graphics.resources]) {
+      if (!item.queryRedacted && accept(item.url)) urls.add(item.url);
+    }
     const links = await page.evaluate(() =>
       [
         ...document.querySelectorAll(

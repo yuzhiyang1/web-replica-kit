@@ -29,7 +29,7 @@ async function collect(e) {
     status.textContent = data.files
       ? "已检查 " +
         data.files.length +
-        " 个脚本，跳过 " +
+        " 个脚本，列出 " + data.resources.length + " 个图形或媒体资源，读取失败 " +
         data.skipped.length +
         " 个"
       : "已导出 " + (data.nodes || data.layers).length + " 个节点";

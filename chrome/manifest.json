@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "网页设计采集",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "permissions": [
     "activeTab",
     "scripting"
