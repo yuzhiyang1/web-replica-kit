@@ -1,17 +1,17 @@
 # Web to Figma
 
-用自己的 Chrome 扩展采集网页，在 Figma 中生成可编辑的文字和画框，再用浏览器运行时数据验收复刻效果。仓库包含两个本地插件、一个 Codex Skill，以及可从零运行的 OpenRouter 桌面示例。
+用自己的 Chrome 扩展采集网页，在 Figma 中生成可编辑的文字和画框，再用浏览器运行时数据验收复刻效果。仓库包含两个本地插件、一份通用 Agent Skill，以及可直接通过 Node.js CLI 运行的 OpenRouter 桌面示例。
 
 | 想做什么 | 从哪里开始 |
 | --- | --- |
 | 把一个网页区块放进 Figma | 下面的「第一次使用」，只需 Chrome 和 Figma 桌面端 |
 | 复刻整个首页及公开一级页面 | 「运行 OpenRouter 示例」，需要 Node.js 20+、npm、Python 3 和桌面 Chrome |
 | 确认字体、布局或 3D 动效是否还原 | 「运行时验收」，在相同视口、主题和交互状态下比较 |
-| 交给 Codex 操作 | 把本仓库安装到 Skills 目录，使用文末的示例指令 |
+| 交给 Agent 操作 | 按文末的「接入任意 Agent」读取 Skill 或直接调用 CLI |
 
 ## 第一次使用：把网页区块导入 Figma
 
-1. 克隆仓库。若当前账号通过 GitHub CLI 登录，可以运行 `gh repo clone yuzhiyang1/web-to-figma`。
+1. 运行 `git clone https://github.com/yuzhiyang1/web-to-figma.git`，然后进入 `web-to-figma` 目录。
 2. 在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择仓库的 `chrome/` 目录。
 3. 在 **Figma 桌面端**打开一个 Design 文件，从 **Plugins → Development → Import plugin from manifest…** 选择仓库的 `figma/manifest.json`。
 4. 在 Chrome 打开有权采集的网页，将目标区块完整滚入视口。点击「网页设计采集」，输入能命中该区块的 CSS 选择器，例如 `main section`，再点「采集当前可见区域」，保存 `web-design.capture.json`。
@@ -21,7 +21,7 @@
 
 ## 运行 OpenRouter 示例
 
-以下命令使用 PowerShell，从仓库根目录运行。首次安装浏览器后续可复用。
+以下命令使用 PowerShell，从仓库根目录运行。首次安装浏览器后续可复用。其他终端可直接将示例中的 `$out` 和 `$graphics` 替换为路径 `out/openrouter` 和 `out/openrouter/graphics-source`。复刻与验收脚本均可用参数数组调用。
 
 ```powershell
 npm ci
@@ -88,10 +88,14 @@ node scripts/full-report.cjs $out
 | `site/_review/galaxy-runtime.json` | 对照两边实际使用的 GPU 着色器、材质参数、网格、拖动响应与轨迹采样。 |
 | [逐页验收目录](http://127.0.0.1:8788/_review/) | 导入 Figma 并保存整站回执后，`full-report.cjs` 生成带原站、复刻页和 Figma 画框链接的目录。 |
 
-## 作为 Codex Skill 使用
+## 接入任意 Agent
 
-将仓库克隆到个人 Skills 目录下的 `web-to-figma`，例如 Windows 的 `%USERPROFILE%\.codex\skills\web-to-figma`。如果已经在那里克隆过，直接更新该检出目录。用该目录里的两个插件安装一次，完成 `npm ci` 和浏览器安装，然后在新的 Codex 对话中说明任务：
+**支持 Agent Skills 的客户端**可以把整个仓库放入该客户端识别的技能目录，文件夹名保留为 `web-to-figma`。根目录的 `SKILL.md` 包含技能名称、适用场景、环境要求和操作步骤。插件与脚本使用相对路径，安装时请保留同级目录。[Agent Skills 规范](https://agentskills.io/specification)
 
-> 使用 $web-to-figma，从零采集 OpenRouter 首页并复刻。把首页导入我提供的 Figma 文件，实际触发 WebGL 标志，最后用 Chrome 比较布局、材质和轨迹，给我本地预览和验收报告。
+**有终端或进程执行能力的 Agent** 可以将仓库作为普通项目打开，读取 `SKILL.md`，按 README 执行命令。自建 Agent 也可以设置工作目录为仓库根目录，运行程序 `node`，按数组传参，例如 `["scripts/accept.cjs", "out/openrouter", "--webgl"]`，然后读取退出码和输出目录中的 `final-acceptance.json`。只有文本对话能力的客户端需要由本地执行器或使用者代运行命令；Figma 导入需要桌面端操作。
+
+可将这段任务说明直接发给 Agent：
+
+> 读取本仓库的 SKILL.md，按 README 从零采集并复刻 OpenRouter 首页和公开一级页面。使用我提供的 Figma 文件，实际触发首页 WebGL 标志。最后用 Chrome 比较布局、材质与轨迹，交付本地预览和验收报告。
 
 Chrome 区块采集和 Figma 导入也可以用于其他网页。自动路由发现、模型筛选、首页 WebGL 和整站验收脚本按 OpenRouter 实现；接入其他网站时，先替换对应的路由、DOM 选择器和交互探针。完整的执行顺序与验收规则见 [SKILL.md](SKILL.md)。
