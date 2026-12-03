@@ -1,0 +1,258 @@
+{
+  "scope": "Bruno 测交互机制，Lusion 测原素材首页离线重放。仅记录运行时指标，原始资源保存在本机。",
+  "profiles": {
+    "desktop": {
+      "drive": {
+        "pass": true,
+        "measuredAt": "2026-12-03T05:57:26.369Z",
+        "source": {
+          "api": [
+            "webgpu"
+          ],
+          "glDrawDelta": 0,
+          "queueSubmitDelta": 209,
+          "vehicle": {
+            "before": [
+              70.8,
+              69.8
+            ],
+            "after": [
+              73.4,
+              71.4
+            ],
+            "distance": 3.0528675044947615,
+            "unit": "map-percent"
+          },
+          "mapOpened": true
+        },
+        "local": {
+          "api": [
+            "webgl2"
+          ],
+          "glDrawDelta": 4920,
+          "queueSubmitDelta": 0,
+          "vehicle": {
+            "before": [
+              0,
+              0
+            ],
+            "after": [
+              0,
+              -18.849413321085233
+            ],
+            "distance": 18.849413321085233,
+            "unit": "scene-units"
+          },
+          "mapOpened": true
+        },
+        "sourceCapture": {
+          "nodes": 81,
+          "scrolls": [
+            true
+          ],
+          "phase": "after-input"
+        }
+      },
+      "independentStudio": {
+        "pass": true,
+        "measuredAt": "2026-12-03T05:55:21.567Z",
+        "scroll": {
+          "source": [
+            200,
+            80,
+            200,
+            -120
+          ],
+          "local": [
+            200,
+            80,
+            200,
+            -120
+          ],
+          "maxErrorPx": 0,
+          "pass": true
+        }
+      },
+      "licensedLusion": {
+        "pass": true,
+        "measuredAt": "2026-12-03T06:13:21.549Z",
+        "browser": "158.0.8127.91",
+        "checks": {
+          "ready": {
+            "pass": true,
+            "maxRectError": 0
+          },
+          "menu": {
+            "pass": true,
+            "maxRectError": 0
+          },
+          "scroll": {
+            "pass": true,
+            "maxRectError": 0
+          },
+          "activeRender": {
+            "pass": true
+          },
+          "scrollMotion": {
+            "pass": true
+          },
+          "featured": {
+            "pass": true
+          },
+          "footer": {
+            "pass": true
+          },
+          "offlineNetwork": {
+            "pass": true
+          },
+          "pageRuntime": {
+            "pass": true,
+            "unexpected": []
+          }
+        },
+        "errors": {
+          "source": [
+            "There was an error fetching the embed code from Vimeo."
+          ],
+          "local": [
+            "There was an error fetching the embed code from Vimeo."
+          ]
+        },
+        "localMissing": [],
+        "externalRequests": [],
+        "sections": [
+          "featured",
+          "footer"
+        ],
+        "bounds": 0
+      }
+    },
+    "mobile": {
+      "drive": {
+        "pass": true,
+        "measuredAt": "2026-12-03T05:56:09.448Z",
+        "source": {
+          "api": [
+            "webgpu"
+          ],
+          "glDrawDelta": 0,
+          "queueSubmitDelta": 352,
+          "vehicle": {
+            "before": [
+              70.8,
+              69.8
+            ],
+            "after": [
+              75.5,
+              73.4
+            ],
+            "distance": 5.92030404624628,
+            "unit": "map-percent"
+          },
+          "mapOpened": true
+        },
+        "local": {
+          "api": [
+            "webgl2"
+          ],
+          "glDrawDelta": 2408,
+          "queueSubmitDelta": 0,
+          "vehicle": {
+            "before": [
+              0,
+              0
+            ],
+            "after": [
+              0,
+              -23.4798207507234
+            ],
+            "distance": 23.4798207507234,
+            "unit": "scene-units"
+          },
+          "mapOpened": true
+        },
+        "sourceCapture": {
+          "nodes": 84,
+          "scrolls": [
+            true
+          ],
+          "phase": "after-input"
+        }
+      },
+      "independentStudio": {
+        "pass": true,
+        "measuredAt": "2026-12-03T05:55:21.125Z",
+        "scroll": {
+          "source": [
+            299.9999694824219
+          ],
+          "local": [
+            300
+          ],
+          "maxErrorPx": 0.000030517578125,
+          "pass": true
+        }
+      },
+      "licensedLusion": {
+        "pass": true,
+        "measuredAt": "2026-12-03T06:13:22.110Z",
+        "browser": "158.0.8127.91",
+        "checks": {
+          "ready": {
+            "pass": true,
+            "maxRectError": 0
+          },
+          "menu": {
+            "pass": true,
+            "maxRectError": 0
+          },
+          "scroll": {
+            "pass": true,
+            "maxRectError": 0
+          },
+          "activeRender": {
+            "pass": true
+          },
+          "scrollMotion": {
+            "pass": true
+          },
+          "featured": {
+            "pass": true
+          },
+          "footer": {
+            "pass": true
+          },
+          "offlineNetwork": {
+            "pass": true
+          },
+          "pageRuntime": {
+            "pass": true,
+            "unexpected": []
+          }
+        },
+        "errors": {
+          "source": [
+            "There was an error fetching the embed code from Vimeo."
+          ],
+          "local": [
+            "There was an error fetching the embed code from Vimeo."
+          ]
+        },
+        "localMissing": [],
+        "externalRequests": [],
+        "sections": [
+          "featured",
+          "footer"
+        ],
+        "bounds": 0
+      }
+    }
+  },
+  "assets": {
+    "checkedAt": "2026-12-03T06:08:12.936Z",
+    "files": 109,
+    "bytes": 19668922,
+    "mediaRanges": 2,
+    "errors": []
+  }
+}

@@ -7,6 +7,12 @@
     "playwright": "^1.59.0"
   },
   "scripts": {
-    "demo:carousel": "node examples/carousel/run.cjs"
+    "demo:carousel": "node examples/carousel/run.cjs",
+    "demo:immersive": "node examples/immersive/serve.cjs",
+    "capture:lusion": "node examples/immersive/capture-lusion.cjs",
+    "demo:lusion": "node examples/immersive/serve-lusion.cjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
   }
 }

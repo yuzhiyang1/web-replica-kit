@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Salt Basin · Field Station</title>
+    <link rel="stylesheet" href="scene.css" />
+  </head>
+  <body class="drive">
+    <canvas
+      id="world"
+      aria-label="Interactive three-dimensional field station"
+    ></canvas>
+    <header>
+      <strong>Field Station</strong
+      ><button id="map-toggle" aria-expanded="false">Map <kbd>M</kbd></button>
+    </header>
+    <main class="title">
+      <p>High desert observatory</p>
+      <h1>Salt Basin</h1>
+      <p id="location" aria-live="polite">Departure deck</p>
+    </main>
+    <aside id="map" hidden>
+      <h2>Survey map</h2>
+      <canvas width="300" height="220" id="chart"></canvas>
+      <p>Drive to the three marked instruments.</p>
+    </aside>
+    <footer>
+      <span class="desktop-keys"
+        >↑ ↓ &nbsp; Drive &nbsp; · &nbsp; ← → &nbsp; Steer &nbsp; · &nbsp; Space
+        &nbsp; Jump</span
+      ><span class="mobile-keys">Drag to drive and steer</span
+      ><button id="reset">Return to deck</button>
+    </footer>
+    <script type="module" src="drive.js"></script>
+  </body>
+</html>

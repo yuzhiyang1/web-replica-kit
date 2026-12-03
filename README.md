@@ -23,3 +23,5 @@ npm run demo:carousel
 示例会采集 Bootstrap 的轮播页、生成本地组件，并在桌面和模拟手机上验收。打开 `out/carousel/site/index.html` 体验复刻页，查看 `out/carousel/responsive-runtime.json` 核对每个状态。要看设计稿，用 Figma 桌面插件导入同目录的 `Carousel.orfig`。
 
 [查看这次实测与截图](examples/carousel/README.md) · [安装两个插件和运行 OpenRouter 示例](docs/usage.md) · [阅读 Skill](SKILL.md)
+
+想测 3D 首页时，用 `npm run demo:immersive` 体验原创驾驶场景。已获 Lusion 复用许可时，执行 `npm run capture:lusion`，然后用 `npm run demo:lusion` 启动离线首页。两条流程均可跳过 Figma。[查看测试范围和运行结果](examples/immersive/README.md)

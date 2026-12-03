@@ -425,6 +425,15 @@ async function captureFullPage() {
       width: doc.clientWidth,
       height: disclosures.length ? heightBeforeControls : doc.scrollHeight,
       viewport: [innerWidth, innerHeight],
+      // 包含尚未初始化的画布；位图尺寸和 CSS 盒尺寸不能单独证明场景已就绪。
+      canvasSurfaces: Array.from(document.querySelectorAll("canvas"), (canvas) => {
+        const box = canvas.getBoundingClientRect();
+        return {
+          id: canvas.id || null,
+          buffer: [canvas.width, canvas.height],
+          css: [box.width, box.height],
+        };
+      }),
       scrolls,
       nodes,
       styles,

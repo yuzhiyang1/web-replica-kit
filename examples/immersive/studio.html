@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vela · Motion Studies</title>
+    <link rel="stylesheet" href="scene.css" />
+  </head>
+  <body class="studio">
+    <canvas id="world" aria-label="Animated kinetic sculpture"></canvas>
+    <header>
+      <strong>Vela / Motion</strong
+      ><button id="menu" aria-expanded="false">Menu</button>
+    </header>
+    <nav id="index" hidden>
+      <a href="#opening">Studio</a><a href="#studies">Studies</a
+      ><a href="#material">Material</a>
+    </nav>
+    <main>
+      <section id="opening">
+        <div>
+          <p>Independent motion practice</p>
+          <h1>Soft<br /><em>mechanics.</em></h1>
+        </div>
+        <a class="next" href="#studies">Explore studies ↓</a>
+      </section>
+      <section id="studies">
+        <div>
+          <p>Kinetic studies</p>
+          <h2>Counter<wbr />weight</h2>
+          <p class="caption">Folded bands balance around a common axis.</p>
+        </div>
+      </section>
+      <section id="material">
+        <div>
+          <p>Material experiments</p>
+          <h2>Afterglow</h2>
+          <p class="caption">A changing surface, shaped by light and motion.</p>
+          <a href="#opening">Back to top ↑</a>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>
