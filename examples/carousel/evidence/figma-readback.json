@@ -19,12 +19,12 @@
       "textContentSizeFontAndPlacementMatch": true,
       "maxTextWidthDeltaPx": 13.34375,
       "imageHashes": [
-        "3bf230a4778ea5b7948e90056243c7f722ea2b50",
+        "3538d19a74e48e82322aa57ff0d8cf6fb089a8a7",
         "d4c150b558a7cab17def77e2053647c63ec555dc"
       ],
       "imagesMatchPackage": true,
       "fontFallbacks": [],
-      "signature": "7bf126132ec6058bdb113d0ca777d1901cd907d6e901d88882f59e8491fbad20",
+      "signature": "896c6c6b6edf4369306093d1736b872d734b0fc5f58694837cceccaf99fc3cff",
       "measuredText": [
         {
           "text": "Carousel",
@@ -340,13 +340,13 @@
       "textContentSizeFontAndPlacementMatch": true,
       "maxTextWidthDeltaPx": 6.375,
       "imageHashes": [
-        "f606b6bcfa16fbe50fbc83852427c3456fa911e2",
+        "a784af5af4c3c2fb85adc83c131b0adf8f30f3bc",
         "ff7125295800ca466145dc48babf259d6276e656",
         "f55fee37d9537e907e043380f4ee94fe9edbb0a0"
       ],
       "imagesMatchPackage": true,
       "fontFallbacks": [],
-      "signature": "7e0747855954639658b9cc9c6ee0789b53e9660b4f410753229ae642043fe1f0",
+      "signature": "86d73556133ab8ce174d3237411374be6779e2ef87ddb59133b7c5d954b6ced9",
       "measuredText": [
         {
           "text": "Carousel",
@@ -674,6 +674,6 @@
     }
   ],
   "checkedOn": "2026-12-03",
-  "packageSha256": "9d0f92e00c7251c7f94ea9294a045acb9991fdfbc1f401cf3b200edded4f2be5",
+  "packageSha256": "04f331de38be254703754815b1ae0937bcec7dd69476d517e7dae45454db4439",
   "transport": "通过已连接的桌面 Bridge 调用开发插件的 import 与 inspectFrame；单独请求实时读回节点。"
 }

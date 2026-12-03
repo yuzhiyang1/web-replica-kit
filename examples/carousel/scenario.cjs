@@ -6,7 +6,11 @@ const top = {
   card: ".marketing .col-lg-4:first-child",
   feature: ".marketing > hr:first-of-type + .featurette",
 };
+const indicatorStates = ["light", "dark"].flatMap((theme) =>
+  [0, 1, 2].map((i) => `indicator-${theme}-${i + 1}`),
+);
 const desktop = [
+  ...indicatorStates,
   "initial",
   "cta-hover",
   "hover-pauses",
@@ -19,6 +23,7 @@ const desktop = [
   "page-bottom",
 ];
 const mobile = [
+  ...indicatorStates,
   "initial",
   "menu-open",
   "menu-closed",
@@ -183,8 +188,79 @@ async function run({ page, context, profile, checkpoint }) {
     );
   }
   const choose = async (el) => (isMobile ? el.tap() : el.click());
+  // 三个点击区包含透明边框，可见横线与实际命中区域需要分别测量。
+  const indicators = stage.locator(".carousel-indicators button");
+  async function checkIndicators(theme) {
+    for (const i of [0, 1, 2]) {
+      await choose(indicators.nth(i));
+      await waitSlide(i);
+      await indicators.evaluateAll(async (buttons) => {
+        await Promise.all(
+          buttons.flatMap((b) => b.getAnimations()).map((a) => a.finished),
+        );
+      });
+      const bars = await indicators.evaluateAll((buttons) =>
+        buttons.map((b) => {
+          const s = getComputedStyle(b),
+            r = b.getBoundingClientRect();
+          return {
+            x: r.x,
+            width: r.width,
+            hitHeight: r.height,
+            height: s.height,
+            color: s.backgroundColor,
+            clip: s.backgroundClip,
+            opacity: s.opacity,
+            active: b.classList.contains("active"),
+            current: b.getAttribute("aria-current"),
+            top: s.borderTop,
+            bottom: s.borderBottom,
+          };
+        }),
+      );
+      const color = theme === "dark" ? "rgb(0, 0, 0)" : "rgb(255, 255, 255)";
+      const edge = "10px solid rgba(0, 0, 0, 0)";
+      const selectors = Object.fromEntries(
+        bars.map((_, n) => [
+          "bar" + n,
+          `.carousel-indicators button:nth-child(${n + 1})`,
+        ]),
+      );
+      await checkpoint(
+        `indicator-${theme}-${i + 1}`,
+        selectors,
+        {
+          count: bars.length === 3,
+          geometry: bars.every(
+            (b, n) =>
+              b.width === 30 &&
+              b.height === "3px" &&
+              b.hitHeight === 23 &&
+              (!n || b.x - bars[n - 1].x === 36),
+          ),
+          paint: bars.every(
+            (b) =>
+              b.color === color &&
+              b.clip === "padding-box" &&
+              b.top === edge &&
+              b.bottom === edge,
+          ),
+          selected: bars.every(
+            (b, n) =>
+              b.active === (n === i) &&
+              b.current === (n === i ? "true" : null) &&
+              b.opacity === (n === i ? "1" : "0.5"),
+          ),
+        },
+        false,
+        { bars },
+      );
+    }
+  }
+  await checkIndicators("light");
   await choose(page.locator("#bd-theme"));
   await choose(page.locator('[data-bs-theme-value="dark"]'));
+  await checkIndicators("dark");
   await checkpoint(
     isMobile ? "dark-theme" : "theme",
     { nav: ".navbar", card: ".marketing .col-lg-4:first-child" },

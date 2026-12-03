@@ -59,7 +59,7 @@ function carousel(slides) {
   const indicators = slides
     .map(
       (_, i) =>
-        `<button data-bs-slide-to="${i}" class="${i === 0 ? "active" : ""}" ${i === 0 ? 'aria-current="true"' : ""} aria-label="Slide ${i + 1}"></button>`,
+        `<button type="button" data-bs-target="#myCarousel" data-bs-slide-to="${i}" class="${i === 0 ? "active" : ""}" ${i === 0 ? 'aria-current="true"' : ""} aria-label="Slide ${i + 1}"></button>`,
     )
     .join("");
   const items = slides
