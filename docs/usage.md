@@ -90,7 +90,7 @@ node scripts/full-report.cjs $out
 
 ## 接入任意 Agent
 
-**支持 Agent Skills 的客户端**可以将仓库克隆到技能目录下，安装文件夹取名 `web-to-figma`，与 `SKILL.md` 声明的技能名一致。根目录的 `SKILL.md` 包含适用场景、环境要求和操作步骤。插件与脚本使用相对路径，安装时请保留同级目录。[Agent Skills 规范](https://agentskills.io/specification)
+**支持 Agent Skills 的客户端**可以将仓库克隆到技能目录下，安装文件夹取名 `web-replica-kit`，与 `SKILL.md` 声明的技能名一致。如果已经安装过 `web-to-figma`，请更新仓库内容，并将原安装文件夹改名为 `web-replica-kit`。根目录的 `SKILL.md` 包含适用场景、环境要求和操作步骤。插件与脚本使用相对路径，安装时请保留同级目录。[Agent Skills 规范](https://agentskills.io/specification)
 
 **有终端或进程执行能力的 Agent** 可以将仓库作为普通项目打开，读取 `SKILL.md`，按 README 执行命令。自建 Agent 也可以设置工作目录为仓库根目录，运行程序 `node`，按数组传参，例如 `["scripts/accept.cjs", "out/openrouter", "--webgl"]`，然后读取退出码和输出目录中的 `final-acceptance.json`。只有文本对话能力的客户端需要由本地执行器或使用者代运行命令；Figma 导入需要桌面端操作。
 

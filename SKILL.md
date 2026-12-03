@@ -1,5 +1,5 @@
 ---
-name: web-to-figma
+name: web-replica-kit
 description: 用 Chrome 插件采集网页并导入 Figma，按组件复刻前端，在桌面和移动端对照原站验收滚动、悬停、触摸、动画与 WebGL。
 ---
 
