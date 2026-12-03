@@ -1,4 +1,4 @@
-# Web to Figma
+# Web Replica Kit 使用手册
 
 用自己的 Chrome 扩展采集网页，在 Figma 中生成可编辑的文字和画框，再用浏览器运行时数据验收复刻效果。仓库包含两个本地插件、一份通用 Agent Skill，以及可直接通过 Node.js CLI 运行的 OpenRouter 桌面示例。
 
@@ -11,7 +11,7 @@
 
 ## 第一次使用：把网页区块导入 Figma
 
-1. 运行 `git clone https://github.com/yuzhiyang1/web-to-figma.git`，然后进入 `web-to-figma` 目录。
+1. 运行 `git clone https://github.com/yuzhiyang1/web-replica-kit.git`，然后进入 `web-replica-kit` 目录。
 2. 在 Chrome 打开 `chrome://extensions`，开启「开发者模式」，点击「加载已解压的扩展程序」，选择仓库的 `chrome/` 目录。
 3. 在 **Figma 桌面端**打开一个 Design 文件，从 **Plugins → Development → Import plugin from manifest…** 选择仓库的 `figma/manifest.json`。
 4. 在 Chrome 打开有权采集的网页，将目标区块完整滚入视口。点击「网页设计采集」，输入能命中该区块的 CSS 选择器，例如 `main section`，再点「采集当前可见区域」，保存 `web-design.capture.json`。
@@ -90,7 +90,7 @@ node scripts/full-report.cjs $out
 
 ## 接入任意 Agent
 
-**支持 Agent Skills 的客户端**可以把整个仓库放入该客户端识别的技能目录，文件夹名保留为 `web-to-figma`。根目录的 `SKILL.md` 包含技能名称、适用场景、环境要求和操作步骤。插件与脚本使用相对路径，安装时请保留同级目录。[Agent Skills 规范](https://agentskills.io/specification)
+**支持 Agent Skills 的客户端**可以将仓库克隆到技能目录下，安装文件夹取名 `web-to-figma`，与 `SKILL.md` 声明的技能名一致。根目录的 `SKILL.md` 包含适用场景、环境要求和操作步骤。插件与脚本使用相对路径，安装时请保留同级目录。[Agent Skills 规范](https://agentskills.io/specification)
 
 **有终端或进程执行能力的 Agent** 可以将仓库作为普通项目打开，读取 `SKILL.md`，按 README 执行命令。自建 Agent 也可以设置工作目录为仓库根目录，运行程序 `node`，按数组传参，例如 `["scripts/accept.cjs", "out/openrouter", "--webgl"]`，然后读取退出码和输出目录中的 `final-acceptance.json`。只有文本对话能力的客户端需要由本地执行器或使用者代运行命令；Figma 导入需要桌面端操作。
 
